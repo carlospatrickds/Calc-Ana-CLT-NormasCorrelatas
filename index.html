@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Vantagens Trabalhistas | CLT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 1.8rem; font-weight: 700; color: var(--primary-dark); }
+    header p { color: var(--text-muted); margin-top: 0.5rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .card h2 { font-size: 1.2rem; margin-bottom: 1rem; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-weight: 500; font-size: 0.9rem; margin-bottom: 0.4rem; color: var(--text-muted); }
+    input, select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgb(37 99 235 / 0.1); }
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn:active { transform: scale(0.98); }
+    .results-list { list-style: none; margin-top: 1rem; }
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .result-item:last-child { border-bottom: none; }
+    .result-label { font-weight: 500; color: var(--text-muted); }
+    .result-value { font-weight: 700; color: var(--text); font-size: 1.1rem; }
+    .clt-ref {
+      display: inline-flex;
+      align-items: center;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-left: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .clt-ref:hover { background: #dbeafe; }
+    .footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer a { color: var(--primary); text-decoration: none; font-weight: 500; }
+    .print-btn {
+      background: var(--success);
+      margin-top: 1rem;
+    }
+    @media print {
+      .btn, .print-btn, input, select { display: none; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 Calculadora de Vantagens Trabalhistas</h1>
+      <p>Baseada na CLT (Decreto-Lei nº 5.452/1943) e legislação correlata</p>
+    </header>
+
+    <div class="grid">
+      <!-- INPUTS -->
+      <div class="card">
+        <h2>⚙️ Parâmetros de Cálculo</h2>
+        <div class="form-group">
+          <label>Salário Base (R$)</label>
+          <input type="number" id="salarioBase" value="2530" step="0.01">
+        </div>
+        <div class="form-group">
+          <label>Carga Horária Mensal (h)</label>
+          <input type="number" id="cargaHoraria" value="220">
+        </div>
+        <div class="form-group">
+          <label>Salário Mínimo Vigente (R$)</label>
+          <select id="salarioMinimo">
+            <!-- Preenchido via JS -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Adicional de Periculosidade (%) <a href="#ref-peric" class="clt-ref">Art. 193 CLT</a></label>
+          <input type="number" id="percPeric" value="30" step="1">
+        </div>
+        <div class="form-group">
+          <label>Adicional de Insalubridade (%) <a href="#ref-insal" class="clt-ref">Art. 192 CLT</a></label>
+          <select id="percInsal">
+            <option value="10">10% (Mínimo)</option>
+            <option value="20" selected>20% (Médio)</option>
+            <option value="40">40% (Máximo)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Qtd. Horas Extras 50% <a href="#ref-he50" class="clt-ref">Art. 59 CLT</a></label>
+          <input type="number" id="qtdHe50" value="15">
+        </div>
+        <div class="form-group">
+          <label>Qtd. Horas Extras 100% <a href="#ref-he100" class="clt-ref">Art. 59 CLT</a></label>
+          <input type="number" id="qtdHe100" value="20">
+        </div>
+        <div class="form-group">
+          <label>Qtd. Horas Adicional Noturno <a href="#ref-not" class="clt-ref">Art. 73 CLT</a></label>
+          <input type="number" id="qtdNoturno" value="10">
+        </div>
+        <button class="btn" onclick="calcular()">🔄 Calcular Vantagens</button>
+        <button class="btn print-btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="card">
+        <h2>📈 Resultado do Cálculo</h2>
+        <ul class="results-list" id="resultados">
+          <!-- Preenchido via JS -->
+        </ul>
+        <p style="margin-top:1rem; font-size:0.85rem; color:var(--text-muted);">
+          *Base de cálculo das horas extras integra adicionais habituais conforme jurisprudência trabalhista e orientação da planilha fornecida.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>📚 Consulte a CLT completa e normas correlatas em: 
+        <a href="https://github.com/seu-usuario/clt_e_normas_correlatas_1ed/blob/main/clt_e_normas_correlatas_1ed.pdf" target="_blank">
+          github.com/.../clt_e_normas_correlatas_1ed.pdf
+        </a>
+      </p>
+      <p style="margin-top:0.5rem;">⚖️ Esta ferramenta tem caráter informativo. Para casos jurídicos, consulte um advogado trabalhista ou a legislação vigente.</p>
+    </div>
+  </div>
+
+  <script>
+    // Tabela de Salário Mínimo (2020-2025)
+    const smTable = {
+      '2020': 1039, '2021': 1100, '2022': 1212,
+      '2023-jan-abr': 1302, '2023-mai-dez': 1320,
+      '2024': 1412, '2025': 1518
+    };
+
+    const smSelect = document.getElementById('salarioMinimo');
+    Object.entries(smTable).forEach(([key, val]) => {
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = `${key.replace(/-/g, ' ').toUpperCase()} → R$ ${val.toLocaleString('pt-BR')}`;
+      if(key === '2025') opt.selected = true;
+      smSelect.appendChild(opt);
+    });
+
+    const formatBRL = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
+
+    function calcular() {
+      const sb = parseFloat(document.getElementById('salarioBase').value) || 0;
+      const carga = parseFloat(document.getElementById('cargaHoraria').value) || 220;
+      const sm = parseFloat(document.getElementById('salarioMinimo').value) || 1412;
+      const pPeric = parseFloat(document.getElementById('percPeric').value) || 0;
+      const pInsal = parseFloat(document.getElementById('percInsal').value) || 0;
+      const q50 = parseFloat(document.getElementById('qtdHe50').value) || 0;
+      const q100 = parseFloat(document.getElementById('qtdHe100').value) || 0;
+      const qNot = parseFloat(document.getElementById('qtdNoturno').value) || 0;
+
+      if(carga <= 0) return alert('A carga horária deve ser maior que zero.');
+
+      const horaBase = sb / carga;
+      const peric = sb * (pPeric / 100);
+      const insal = sm * (pInsal / 100);
+      const baseCalculo = sb + peric + insal; // Integração conforme planilha
+      const horaCalculo = baseCalculo / carga;
+
+      const he50 = horaCalculo * q50 * 1.5;
+      const he100 = horaCalculo * q100 * 2.0;
+      const noturno = horaCalculo * qNot * 0.20;
+      const totalExtras = he50 + he100 + noturno;
+      const totalGeral = sb + peric + insal + totalExtras;
+
+      const list = document.getElementById('resultados');
+      list.innerHTML = `
+        <li class="result-item"><span class="result-label">Valor Hora Normal</span><span class="result-value">${formatBRL(horaBase)} <a href="https://github.com/seu-usuario/clt_e_normas_correlatas_1ed/blob/main/clt_e_normas_correlatas_1ed.pdf#page=25" target="_blank" class="clt-ref">Art. 64/74</a></span></li>
+        <li class="result-item"><span class="result-label">Adicional Periculosidade (${pPeric}%)</span><span class="result-value">${formatBRL(peric)} <a href="https://github.com/seu-usuario/clt_e_normas_correlatas_1ed/blob/main/clt_e_normas_correlatas_1ed.pdf#page=40" target="_blank" class="clt-ref">Art. 193</a></span></li>
+        <li class="result-item"><span class="result-label">Adicional Insalubridade (${pInsal}%)</span><span class="result-value">${formatBRL(insal)} <a href="https://github.com/seu-usuario/clt_e_normas_correlatas_1ed/blob/main/clt_e_normas_correlatas_1ed.pdf#page=39" target="_blank" class="clt-ref">Art. 192</a></span></li>
+        <li class="result-item"><span class="result-label">Base Cálculo HE (SB + Perc + Insal)</span><span class="result-value">${formatBRL(baseCalculo)}</span></li>
+        <li class="result-item"><span class="result-label">HE 50% (${q50}h)</span><span class="result-value">${formatBRL(he50)} <a href="https://github.com/seu-usuario/clt_e_normas_correlatas_1ed/blob/main/clt_e_normas_correlatas_1ed.pdf#page=25" target="_blank" class="clt-ref">Art. 59 §1º</a></span></li>
+        <li class="result-item"><span class="result-label">HE 100% (${q100}h)</span><span class="result-value">${formatBRL(he100)} <a href="https://github.com/seu-usuario/clt_e_normas_correlatas_1ed/blob/main/clt_e_normas_correlatas_1ed.pdf#page=25" target="_blank" class="clt-ref">Art. 59 §1º</a></span></li>
+        <li class="result-item"><span class="result-label">Adic. Noturno Eventual (${qNot}h)</span><span class="result-value">${formatBRL(noturno)} <a href="https://github.com/seu-usuario/clt_e_normas_correlatas_1ed/blob/main/clt_e_normas_correlatas_1ed.pdf#page=28" target="_blank" class="clt-ref">Art. 73</a></span></li>
+        <li class="result-item" style="border-top: 2px solid var(--primary); padding-top:1rem;"><span class="result-label" style="color:var(--text); font-weight:700;">Total Estimado</span><span class="result-value" style="color:var(--success); font-size:1.3rem;">${formatBRL(totalGeral)}</span></li>
+      `;
+    }
+
+    // Calcular ao carregar
+    window.onload = calcular;
+  </script>
+</body>
+</html>
