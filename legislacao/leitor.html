@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Leitor da CLT em PDF | CLT &amp; GRT</title>
+  <link rel="stylesheet" href="../assets/css/global.css">
+  <style>
+    .reader-toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0}
+    .reader-toolbar input{width:min(100%,340px);padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
+    .reader-toolbar button{padding:10px 13px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text);font:600  .92rem Inter,system-ui;cursor:pointer}
+    .reader-toolbar button:disabled{opacity:.45;cursor:not-allowed}
+    .reader-toolbar .btn.primary{color:#fff}
+    .reader-status{padding:12px 14px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;margin:12px 0;color:#1e3a8a}
+    .reader-status.error{background:#fffbeb;border-color:#fcd34d;color:#78350f}
+    .pdf-stage{background:#475569;border-radius:12px;padding:18px;min-height:420px;display:flex;justify-content:center;align-items:flex-start;overflow:auto}
+    #pdfCanvas{max-width:100%;height:auto;background:white;box-shadow:0 3px 16px #0f172a55}
+    .page-info{font-weight:700;min-width:115px;text-align:center}
+    .source-note{font-size:.88rem;color:var(--muted)}
+    .search-results{margin-top:10px;display:grid;gap:8px}
+    .search-hit{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:#fff}
+    .search-hit button{border:0;border-radius:8px;background:#eaf1ff;color:#1d4ed8;padding:8px 11px;font-weight:700;cursor:pointer}
+    @media(max-width:600px){.pdf-stage{padding:7px;min-height:300px}.reader-toolbar input{width:100%}.search-hit{align-items:flex-start;flex-direction:column}}
+  </style>
+  <script defer src="../assets/js/base-path.js"></script>
+  <script type="module" src="leitor.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="../">⚖️ CLT &amp; GRT</a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="../">Início</a><a href="../calculadora-original/">Calculadora original</a><a href="../calculadoras/">Calculadoras</a><a href="./">Pesquisar na CLT</a><a href="../central-grt/">Central GRT</a><a href="../ferramentas/">Outras funcionalidades</a>
+    </nav>
+  </div>
+  <header class="hero">
+    <span class="tag">Legislação • Senado Federal</span>
+    <h1>Leitor da CLT em PDF</h1>
+    <p class="muted">Consulte a publicação da 8ª edição dentro do CLT &amp; GRT. O PDF é exibido a partir do arquivo colocado no repositório.</p>
+  </header>
+
+  <section class="card">
+    <h2>Consultar a publicação</h2>
+    <p>O leitor utiliza o arquivo original em PDF, sem alteração do conteúdo. Mantenha também o acesso à publicação oficial do Senado.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://www2.senado.leg.br/bdsf/bitstream/handle/id/799978/CLT_normas_correlatas_8ed.pdf" target="_blank" rel="noopener">Abrir PDF oficial no Senado ↗</a>
+      <a class="btn" href="https://www2.senado.leg.br/bdsf/bitstream/handle/id/799978/CLT_normas_correlatas_8ed.epub?sequence=2&amp;isAllowed=y" target="_blank" rel="noopener">Abrir ePub oficial ↗</a>
+      <a class="btn" href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" target="_blank" rel="noopener">CLT compilada — Planalto ↗</a>
+      <a class="btn" href="./">Voltar à pesquisa na CLT</a>
+    </div>
+    <p class="source-note">Fonte: Senado Federal, <em>Consolidação das Leis do Trabalho e Normas Correlatas</em>, 8ª edição, atualizada até setembro de 2025. Para conferir a redação vigente, consulte também o texto compilado do Planalto.</p>
+  </section>
+
+  <section class="card" style="margin-top:18px">
+    <h2>Visualizador de PDF</h2>
+    <div class="reader-toolbar">
+      <button id="prevPage" type="button" disabled>← Anterior</button>
+      <span class="page-info" id="pageInfo">Página — / —</span>
+      <button id="nextPage" type="button" disabled>Próxima →</button>
+      <button id="zoomOut" type="button" disabled>− Zoom</button>
+      <button id="zoomIn" type="button" disabled>+ Zoom</button>
+      <a class="btn" id="downloadPdf" href="pdf/CLT_normas_correlatas_8ed.pdf" download>Baixar PDF do repositório</a>
+    </div>
+    <div id="status" class="reader-status" role="status" aria-live="polite">Verificando o PDF no repositório…</div>
+    <div class="pdf-stage"><canvas id="pdfCanvas" aria-label="Página da CLT em PDF"></canvas></div>
+    <div class="reader-toolbar" style="margin-top:18px">
+      <input id="searchText" type="search" placeholder="Pesquisar palavra ou expressão no PDF" aria-label="Pesquisar no PDF">
+      <button id="searchButton" type="button" disabled>Pesquisar no documento</button>
+      <span id="searchSummary" class="source-note" aria-live="polite"></span>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+  </section>
+  <footer class="footer">Publicação original do Senado Federal. A 8ª edição está atualizada até setembro de 2025 e não substitui a consulta à legislação vigente.<br><a href="https://www2.senado.leg.br/bdsf/bitstream/handle/id/799978/CLT_normas_correlatas_8ed.pdf" target="_blank" rel="noopener">PDF oficial — Senado Federal</a> · <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" target="_blank" rel="noopener">CLT compilada — Planalto</a></footer>
+</div>
+</body>
+</html>

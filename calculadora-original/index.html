@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calculadora original | CLT &amp; GRT</title>
+  <script>
+    (function(){
+      const known=['calculadora-original','calculadoras','legislacao','central-grt','ferramentas','assets','legislacao-original'];
+      const parts=location.pathname.split('/').filter(Boolean);
+      const first=parts[0]||'';
+      const prefix=first&&!known.includes(first)?'/'+first:'';
+      document.write('<link rel="stylesheet" href="'+prefix+'/assets/css/global.css">');
+      document.write('<script defer src="'+prefix+'/assets/js/base-path.js"><\/script>');
+    })();
+  </script>
+  <style>
+    .calculator-shell{max-width:1180px;margin:0 auto;padding:0 24px 28px}
+    .calculator-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 14px}
+    .calculator-actions .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+    .calculator-frame{display:block;width:100%;height:1100px;border:0;border-radius:14px;background:transparent}
+    .top{position:sticky;top:0;z-index:20;background:rgba(248,250,252,.97);backdrop-filter:blur(10px);}
+    @media(max-width:600px){.calculator-shell{padding:0 12px 20px}.calculator-frame{height:1450px}.top{position:relative}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/">⚖️ CLT &amp; GRT</a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="/">Início</a>
+        <a href="/calculadora-original/" aria-current="page">Calculadora original</a>
+        <a href="/calculadoras/">Calculadoras</a>
+        <a href="/legislacao/">Pesquisar na CLT</a>
+        <a href="/central-grt/">Central GRT</a>
+        <a href="/ferramentas/">Outras funcionalidades</a>
+      </nav>
+    </div>
+    <div class="calculator-actions">
+      <a class="btn primary" href="/calculadoras/">← Voltar às calculadoras</a>
+      <a class="btn" href="/">Página inicial</a>
+      <span class="muted">A navegação permanece disponível enquanto você utiliza a calculadora.</span>
+    </div>
+  <main class="calculator-shell">
+    <iframe id="originalCalculator" class="calculator-frame" src="calculadora-original.html" title="Calculadora Fácil — Vantagens CLT" loading="eager"></iframe>
+  </main>
+  </div>
+  <script>
+    (function(){
+      const frame=document.getElementById('originalCalculator');
+      function resizeFrame(){
+        try{
+          const doc=frame.contentDocument;
+          if(!doc)return;
+          const height=Math.max(doc.documentElement.scrollHeight,doc.body.scrollHeight,900);
+          frame.style.height=(height+12)+'px';
+        }catch(e){ frame.style.height='1400px'; }
+      }
+      frame.addEventListener('load',function(){
+        resizeFrame();
+        try{
+          const inner=frame.contentWindow;
+          inner.addEventListener('resize',resizeFrame);
+          const observer=new MutationObserver(resizeFrame);
+          observer.observe(frame.contentDocument.body,{childList:true,subtree:true,attributes:true});
+        }catch(e){}
+      });
+      window.addEventListener('resize',resizeFrame);
+    })();
+  </script>
+</body>
+</html>

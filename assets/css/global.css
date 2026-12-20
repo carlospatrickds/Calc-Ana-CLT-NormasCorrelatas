@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root{--bg:#f1f5f9;--card:#fff;--primary:#2563eb;--primary-dark:#1d4ed8;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--radius:16px;--shadow:0 5px 18px rgba(15,23,42,.07)}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(135deg,#f8fafc,#e2e8f0);color:var(--text);line-height:1.6}.wrap{max-width:1180px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0 22px;border-bottom:1px solid var(--border)}.brand{font-weight:800;font-size:1.2rem;color:var(--primary-dark);text-decoration:none}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a,.btn{display:inline-block;padding:10px 15px;border-radius:10px;background:#fff;border:1px solid var(--border);color:var(--text);text-decoration:none;font-weight:600}.nav a:hover,.btn:hover{border-color:var(--primary);color:var(--primary)}header.hero{padding:34px 0 24px}h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;margin:0 0 12px}h2{font-size:1.35rem;margin:0 0 12px}h3{margin:0 0 8px}.muted,small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}.card p{color:var(--muted)}.card a{color:var(--primary-dark);font-weight:600}.tag{font-size:.78rem;font-weight:700;color:#166534;background:#dcfce7;padding:4px 9px;border-radius:30px;display:inline-block}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.primary{background:var(--primary);color:#fff;border-color:var(--primary)}.primary:hover{background:var(--primary-dark);color:#fff}.field{margin:14px 0}.field label{display:block;font-size:.9rem;font-weight:600;margin-bottom:5px}.field input,.field select,.search{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff}.result{margin-top:18px;padding:16px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;display:none}.result.show{display:block}.note{font-size:.88rem;background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 14px;border-radius:8px;margin-top:18px}.footer{margin:32px 0 10px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:.86rem}.footer a{color:var(--primary-dark)}ul{padding-left:20px}article{min-width:0}@media(max-width:600px){.wrap{padding:14px}.top{align-items:flex-start}.nav a{padding:8px 10px;font-size:.86rem}}
+
+/* Correção de contraste: links de ação azuis devem manter texto branco.
+   A regra .card a não pode sobrescrever a cor dos botões primários. */
+a.btn.primary,
+.card a.btn.primary,
+.actions a.btn.primary,
+.calculator-actions a.btn.primary {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+a.btn.primary:hover,
+.card a.btn.primary:hover,
+.actions a.btn.primary:hover,
+.calculator-actions a.btn.primary:hover,
+a.btn.primary:focus-visible,
+.card a.btn.primary:focus-visible {
+  color: #fff;
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+a.btn.primary:focus-visible,
+.card a.btn.primary:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, .28);
+  outline-offset: 2px;
+}

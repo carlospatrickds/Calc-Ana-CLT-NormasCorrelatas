@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cálculo Fácil — Vantagens CLT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --radius: 14px;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 1.85rem; font-weight: 700; color: var(--primary-dark); letter-spacing: -0.02em; }
+    header p { color: var(--text-muted); margin-top: 0.4rem; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 1.2rem; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .form-group { margin-bottom: 1.1rem; }
+    label { display: block; font-weight: 500; font-size: 0.88rem; margin-bottom: 0.4rem; color: var(--text-muted); }
+    input, select {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      transition: var(--transition);
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .toggle-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem; }
+    .toggle {
+      position: relative;
+      width: 44px; height: 24px;
+      background: var(--border);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .toggle::after {
+      content: ''; position: absolute; top: 3px; left: 3px;
+      width: 18px; height: 18px; background: #fff;
+      border-radius: 50%; transition: var(--transition);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .toggle.active { background: var(--primary); }
+    .toggle.active::after { transform: translateX(20px); }
+    .hidden { display: none; opacity: 0; transition: opacity 0.2s; }
+    .visible { display: block; opacity: 1; }
+    .results-list { list-style: none; margin-top: 0.5rem; }
+    .result-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.85rem 0; border-bottom: 1px dashed var(--border);
+    }
+    .result-item:last-child { border-bottom: none; }
+    .result-label { font-weight: 500; color: var(--text-muted); font-size: 0.9rem; }
+    .result-value { font-weight: 700; color: var(--text); font-size: 1.05rem; }
+    .result-base { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .clt-ref {
+      display: inline-flex; align-items: center; background: #eff6ff;
+      color: var(--primary-dark); padding: 0.25rem 0.55rem; border-radius: 20px;
+      font-size: 0.7rem; font-weight: 600; margin-left: 8px; text-decoration: none;
+      transition: var(--transition);
+    }
+    .clt-ref:hover { background: #dbeafe; transform: translateY(-1px); }
+    .footer {
+      text-align: center; margin-top: 2rem; padding: 1.5rem;
+      color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border);
+    }
+    .footer a { color: var(--primary); text-decoration: none; font-weight: 500; }
+    .badge { background: var(--success); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-left: 8px; }
+    .print-btn { background: var(--primary); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 10px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 1rem; transition: var(--transition); }
+    .print-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+      input, select, .print-btn, .toggle-wrap { display: none; }
+      .result-item { border-bottom: 1px solid #ddd; }
+    }
+    .loading { display: inline-block; width: 12px; height: 12px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; margin-left: 6px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚖️ Cálculo Fácil — Vantagens CLT</h1>
+      <p>Baseado na planilha Vantgrens · Referências legais via CLT e Normas Correlatas</p>
+    </header>
+
+    <div class="grid">
+      <!-- INPUTS -->
+      <div class="card inputs">
+        <h2>⚙️ Parâmetros <span class="badge">Atualiza em tempo real</span></h2>
+        
+        <div class="form-group">
+          <label>💼 Salário Base (R$) <a href="https://github.com/vantgrens/clt_e_normas_correlatas_1ed" target="_blank" class="clt-ref">Art. 457 CLT</a></label>
+          <input type="number" id="salarioBase" value="2530.00" step="0.01" min="0">
+        </div>
+
+        <div class="form-group">
+          <label>⏱️ Carga Horária Mensal (h)</label>
+          <input type="number" id="cargaHoraria" value="220" step="1" min="1">
+        </div>
+
+        <div class="form-group">
+          <label>📅 Salário Mínimo Vigente <a href="https://github.com/vantgrens/clt_e_normas_correlatas_1ed" target="_blank" class="clt-ref">Cap. III CLT</a></label>
+          <select id="salarioMinimo"></select>
+        </div>
+
+        <div class="form-group">
+          <label>🔥 Adicional de Periculosidade (%) <a href="https://github.com/vantgrens/clt_e_normas_correlatas_1ed" target="_blank" class="clt-ref">Art. 193 CLT</a></label>
+          <input type="number" id="percPeric" value="30" step="1" min="0" max="100">
+        </div>
+
+        <div class="form-group">
+          <div class="toggle-wrap">
+            <div class="toggle" id="toggleInsal" tabindex="0" role="button" aria-pressed="false"></div>
+            <label style="margin:0">Aplicar Adicional de Insalubridade?</label>
+          </div>
+          <div class="hidden" id="insalWrap">
+            <label>🦠 Grau de Insalubridade <a href="https://github.com/vantgrens/clt_e_normas_correlatas_1ed" target="_blank" class="clt-ref">Art. 192 CLT</a></label>
+            <select id="percInsal">
+              <option value="10">10% (Mínimo)</option>
+              <option value="20" selected>20% (Médio)</option>
+              <option value="40">40% (Máximo)</option>
+            </select>
+            <small style="color:var(--text-muted); display:block; margin-top:4px;">Base de cálculo: Salário Mínimo</small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>🌙 Adic. Noturno Eventual (h) <a href="https://github.com/vantgrens/clt_e_normas_correlatas_1ed" target="_blank" class="clt-ref">Art. 73 CLT</a></label>
+          <input type="number" id="qtdNoturno" value="0" step="1" min="0">
+        </div>
+
+        <div class="form-group">
+          <label>⏫ HE 50% (h) <a href="https://github.com/vantgrens/clt_e_normas_correlatas_1ed" target="_blank" class="clt-ref">Art. 59 §1º</a></label>
+          <input type="number" id="qtdHe50" value="0" step="1" min="0">
+        </div>
+
+        <div class="form-group">
+          <label>⏫ HE 100% (h) <a href="https://github.com/vantgrens/clt_e_normas_correlatas_1ed" target="_blank" class="clt-ref">Art. 59 §1º</a></label>
+          <input type="number" id="qtdHe100" value="0" step="1" min="0">
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="card results">
+        <h2>📊 Resultado Estimado</h2>
+        <ul class="results-list" id="resultados">
+          <li class="result-item" style="opacity:0.6; justify-content:center;">Preencha os parâmetros para visualizar os cálculos...</li>
+        </ul>
+        <button class="print-btn" onclick="window.print()">🖨️ Exportar / Imprimir</button>
+        <p style="margin-top:1rem; font-size:0.78rem; color:var(--text-muted); line-height:1.5;">
+          ⚠️ Este cálculo é informativo e segue a lógica da planilha <em>Vantgrens</em>. Na prática jurídica, a integração de adicionais em HE depende da habitualidade e de convenções coletivas.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>📚 Consulte a CLT completa em: 
+        <a href="https://github.com/vantgrens/clt_e_normas_correlatas_1ed" target="_blank">github.com/vantgrens/clt_e_normas_correlatas_1ed</a>
+      </p>
+      <p style="margin-top:0.5rem;">⚖️ Ferramenta de apoio. Para questões jurídicas, consulte sempre um advogado trabalhista ou o setor de RH.</p>
+    </div>
+  </div>
+
+  <script>
+    // 📊 Tabela Histórica de Salário Mínimo (Corrigida e Completa)
+    const tabelaSM = [
+      { periodo: 'Janeiro 2026', valor: 1621.00, decreto: 'Decreto 12.797/2025', reajuste: '6,79%' },
+      { periodo: 'Janeiro 2025', valor: 1518.00, decreto: 'Decreto 12.342/2024', reajuste: '7,95%' },
+      { periodo: 'Janeiro 2024', valor: 1412.00, decreto: 'Decreto 11.864/2024', reajuste: '6,97%' },
+      { periodo: 'Maio 2023', valor: 1320.00, decreto: 'MP 1.172/2023', reajuste: '8,90%' },
+      { periodo: 'Janeiro 2023', valor: 1302.00, decreto: 'MP 1.143/2022', reajuste: '7,43%' },
+      { periodo: 'Janeiro 2022', valor: 1212.00, decreto: 'MP 1.091/2021', reajuste: '10,16%' },
+      { periodo: 'Janeiro 2021', valor: 1100.00, decreto: 'MP 1.021/2020', reajuste: '5,26%' },
+      { periodo: 'Fevereiro 2020', valor: 1045.00, decreto: 'MP 919/2020', reajuste: '0,58%' },
+      { periodo: 'Janeiro 2020', valor: 1039.00, decreto: 'MP 916/2019', reajuste: '4,10%' },
+      { periodo: 'Janeiro 2019', valor: 998.00, decreto: 'Decreto 9.661/2019', reajuste: '4,61%' },
+      { periodo: 'Janeiro 2018', valor: 954.00, decreto: 'Decreto 9.255/2017', reajuste: '1,81%' },
+      { periodo: 'Janeiro 2017', valor: 937.00, decreto: 'Lei 13.152/2015', reajuste: '6,48%' },
+      { periodo: 'Janeiro 2016', valor: 880.00, decreto: 'Decreto 8.618/2015', reajuste: '11,68%' },
+      { periodo: 'Janeiro 2015', valor: 788.00, decreto: 'Decreto 8.381/2014', reajuste: '8,84%' }
+    ];
+
+    // 🧩 Elementos DOM
+    const smSelect = document.getElementById('salarioMinimo');
+    const toggleInsal = document.getElementById('toggleInsal');
+    const insalWrap = document.getElementById('insalWrap');
+    const percInsal = document.getElementById('percInsal');
+
+    // 📝 Popular Select de Salário Mínimo (Resolve o bug de fetch)
+    tabelaSM.forEach((sm, idx) => {
+      const opt = document.createElement('option');
+      opt.value = sm.valor.toString();
+      opt.textContent = `${sm.periodo} → R$ ${sm.valor.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+      if(idx === 0) opt.selected = true; // Default: Jan/2026
+      smSelect.appendChild(opt);
+    });
+
+    // 🔄 Toggle Insalubridade
+    toggleInsal.addEventListener('click', () => {
+      const isActive = !toggleInsal.classList.contains('active');
+      toggleInsal.classList.toggle('active', isActive);
+      toggleInsal.setAttribute('aria-pressed', isActive);
+      insalWrap.classList.toggle('hidden', !isActive);
+      insalWrap.classList.toggle('visible', isActive);
+      calcular();
+    });
+    toggleInsal.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') toggleInsal.click(); });
+
+    // 💰 Formatação BRL
+    const brl = v => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
+
+    // 🧮 Função Principal de Cálculo (Executa automaticamente)
+    function calcular() {
+      const sb = parseFloat(document.getElementById('salarioBase').value) || 0;
+      const carga = parseFloat(document.getElementById('cargaHoraria').value) || 220;
+      const sm = parseFloat(document.getElementById('salarioMinimo').value) || tabelaSM[0].valor;
+      const pPeric = parseFloat(document.getElementById('percPeric').value) || 0;
+      
+      const insalAtivo = toggleInsal.classList.contains('active');
+      const pInsal = insalAtivo ? parseFloat(percInsal.value) : 0;
+      const insal = insalAtivo ? sm * (pInsal / 100) : 0;
+
+      const qNot = parseFloat(document.getElementById('qtdNoturno').value) || 0;
+      const q50 = parseFloat(document.getElementById('qtdHe50').value) || 0;
+      const q100 = parseFloat(document.getElementById('qtdHe100').value) || 0;
+
+      if(carga <= 0) return; // Evita divisão por zero
+
+      const peric = sb * (pPeric / 100);
+      const baseCalculo = sb + peric + insal;
+      const horaBase = baseCalculo / carga;
+
+      const he50 = horaBase * q50 * 1.5;
+      const he100 = horaBase * q100 * 2.0;
+      const noturno = horaBase * qNot * 0.20;
+      const totalExtras = he50 + he100 + noturno;
+      const totalGeral = baseCalculo + totalExtras;
+
+      // 📋 Renderizar Resultados
+      const list = document.getElementById('resultados');
+      list.innerHTML = `
+        <li class="result-item">
+          <span class="result-label">Salário Base</span>
+          <span class="result-value">${brl(sb)}</span>
+        </li>
+        <li class="result-item">
+          <span class="result-label">Periculosidade (${pPeric}%) <span class="clt-ref">Art. 193</span></span>
+          <span class="result-value">${brl(peric)}</span>
+        </li>
+        <li class="result-item">
+          <span class="result-label">Insalubridade (${insalAtivo ? pInsal+'%' : '0%'}) <span class="clt-ref">Art. 192</span></span>
+          <span>
+            <span class="result-value">${brl(insal)}</span>
+            <div class="result-base">Base: ${brl(sm)} × ${pInsal}%</div>
+          </span>
+        </li>
+        <li class="result-item" style="border-top: 1px solid var(--border); padding-top:0.8rem; margin-top:0.5rem;">
+          <span class="result-label">Base de Cálculo (SB+Perc+Insal)</span>
+          <span class="result-value" style="color:var(--primary);">${brl(baseCalculo)}</span>
+        </li>
+        <li class="result-item">
+          <span class="result-label">HE 50% (${q50}h)</span>
+          <span class="result-value">${brl(he50)}</span>
+        </li>
+        <li class="result-item">
+          <span class="result-label">HE 100% (${q100}h)</span>
+          <span class="result-value">${brl(he100)}</span>
+        </li>
+        <li class="result-item">
+          <span class="result-label">Adic. Noturno (${qNot}h)</span>
+          <span class="result-value">${brl(noturno)}</span>
+        </li>
+        <li class="result-item" style="margin-top:1rem; padding-top:1rem; border-top: 2px solid var(--primary);">
+          <span class="result-label" style="color:var(--text); font-weight:700;">Total Estimado</span>
+          <span class="result-value" style="color:var(--success); font-size:1.25rem;">${brl(totalGeral)}</span>
+        </li>
+      `;
+    }
+
+    // 🔄 Auto-cálculo ao alterar qualquer campo
+    document.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('input', calcular);
+      el.addEventListener('change', calcular);
+    });
+
+    // 🚀 Inicializar
+    window.addEventListener('DOMContentLoaded', calcular);
+  </script>
+</body>
+</html>
