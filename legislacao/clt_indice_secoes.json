@@ -6,27 +6,328 @@
       "descricao": "Duração, controle, horas extras e compensação",
       "faixa": "Arts. 58 a 75",
       "artigos": [
-        {"art":"58","titulo":"Duração normal - 8 horas diárias","resumo":"Define o limite de 8h diárias, tolerância de ponto (5 min / 10 min diários) e não cômputo do deslocamento.","palavrasChave":["8 horas","ponto","tolerância","deslocamento"],"paginaPdf":24},
-        {"art":"58-A","titulo":"Regime de tempo parcial","resumo":"Trabalho de até 30h semanais (sem extras) ou até 26h semanais (com até 6h suplementares) e salário proporcional.","palavrasChave":["tempo parcial","30 horas","26 horas","proporcional"],"paginaPdf":25},
-        {"art":"59","titulo":"Horas extras e banco de horas","resumo":"Limite de até 2h extras diárias com adicional mínimo de 50%, regras de compensação e banco de horas.","palavrasChave":["hora extra","50%","banco de horas","compensação"],"paginaPdf":25},
-        {"art":"59-A","titulo":"Escala 12x36","resumo":"Permite jornada de 12h seguidas por 36h de descanso mediante acordo individual escrito, convenção ou acordo coletivo.","palavrasChave":["12x36","escala","descanso"],"paginaPdf":25},
-        {"art":"59-B","titulo":"Irregularidade na compensação","resumo":"Se não ultrapassar a duração semanal, é devido apenas o adicional; horas extras habituais não descaracterizam o banco.","palavrasChave":["adicional","habitualidade","compensação"],"paginaPdf":26},
-        {"art":"60","titulo":"Prorrogação em atividade insalubre","resumo":"Exige licença prévia das autoridades para estender jornada insalubre, exceto na escala 12x36.","palavrasChave":["insalubridade","licença prévia","prorrogação"],"paginaPdf":26},
-        {"art":"61","titulo":"Necessidade imperiosa / força maior","resumo":"Permite exceder o limite legal por força maior ou serviços inadiáveis, independentemente de acordo coletivo.","palavrasChave":["força maior","serviço inadiável","excesso"],"paginaPdf":26},
-        {"art":"62","titulo":"Exceções ao controle de jornada","resumo":"Exclui do regime de jornada trabalhadores externos sem controle, cargos de gestão (gratificação >= 40%) e teletrabalho por produção/tarefa.","palavrasChave":["atividade externa","gerente","cargo de confiança","40%"],"paginaPdf":26},
-        {"art":"63","titulo":"Participação em lucros e comissões","resumo":"Não exclui o empregado das regras de duração do trabalho.","palavrasChave":["lucros","comissões"],"paginaPdf":26},
-        {"art":"64","titulo":"Salário-hora do mensalista","resumo":"Cálculo obtido dividindo o salário mensal por 30 vezes o número de horas da jornada normal.","palavrasChave":["salário-hora","mensalista","cálculo"],"paginaPdf":26},
-        {"art":"65","titulo":"Salário-hora do diarista","resumo":"Cálculo obtido dividindo o salário diário pelo número de horas de efetivo trabalho.","palavrasChave":["salário-hora","diarista","cálculo"],"paginaPdf":26},
-        {"art":"66","titulo":"Intervalo interjornada (11h)","resumo":"Garante descanso mínimo de 11 horas consecutivas entre duas jornadas de trabalho.","palavrasChave":["interjornada","11 horas","descanso"],"paginaPdf":27},
-        {"art":"67","titulo":"Descanso semanal remunerado (24h)","resumo":"Assegura 24 horas consecutivas de repouso semanal, preferencialmente aos domingos, com escala de revezamento quando necessário.","palavrasChave":["DSR","domingo","24 horas","revezamento"],"paginaPdf":27},
-        {"art":"68","titulo":"Trabalho em domingo","resumo":"Subordina o trabalho aos domingos à permissão prévia da autoridade competente (permanente ou transitória).","palavrasChave":["domingo","permissão"],"paginaPdf":27},
-        {"art":"69","titulo":"Regulamentação municipal","resumo":"Normas municipais sobre funcionamento de atividades não podem contrariar a CLT.","palavrasChave":["município","funcionamento"],"paginaPdf":27},
-        {"art":"70","titulo":"Trabalho em feriados","resumo":"Veda o trabalho em feriados nacionais e religiosos, salvo nas exceções legais (arts. 68 e 69).","palavrasChave":["feriados","proibição"],"paginaPdf":27},
-        {"art":"71","titulo":"Intervalo intrajornada (refeição)","resumo":"Mínimo de 1h (até 2h) para jornadas acima de 6h; 15 min entre 4h e 6h; supressão gera indenização de 50% apenas do período suprimido.","palavrasChave":["intrajornada","almoço","1 hora","15 minutos","indenização"],"paginaPdf":27},
-        {"art":"72","titulo":"Pausa em serviços de mecanografia","resumo":"Descanso de 10 minutos a cada 90 minutos consecutivos em serviços de datilografia, escrituração ou cálculo.","palavrasChave":["pausa","10 minutos","90 minutos","digitação"],"paginaPdf":27},
-        {"art":"73","titulo":"Trabalho noturno","resumo":"Adicional mínimo de 20%, hora noturna reduzida (52min30s) e período urbano das 22h às 5h.","palavrasChave":["adicional noturno","20%","52min30s","22h às 5h"],"paginaPdf":28},
-        {"art":"74","titulo":"Controle e registro de ponto","resumo":"Obrigatório para estabelecimentos com mais de 20 trabalhadores; permite pré-assinalação do intervalo e ponto por exceção.","palavrasChave":["ponto","20 trabalhadores","ponto por exceção","pré-assinalação"],"paginaPdf":28},
-        {"art":"75","titulo":"Penalidades","resumo":"Multas aplicáveis por infrações às normas do capítulo de duração do trabalho.","palavrasChave":["multa","penalidade","infração"],"paginaPdf":28}
+        {
+          "art": "58",
+          "titulo": "Duração normal - 8 horas diárias",
+          "resumo": "Define o limite de 8h diárias, tolerância de ponto (5 min / 10 min diários) e não cômputo do deslocamento.",
+          "palavrasChave": [
+            "8 horas",
+            "ponto",
+            "tolerância",
+            "deslocamento"
+          ],
+          "paginaPdf": 24
+        },
+        {
+          "art": "58-A",
+          "titulo": "Regime de tempo parcial",
+          "resumo": "Trabalho de até 30h semanais (sem extras) ou até 26h semanais (com até 6h suplementares) e salário proporcional.",
+          "palavrasChave": [
+            "tempo parcial",
+            "30 horas",
+            "26 horas",
+            "proporcional"
+          ],
+          "paginaPdf": 25
+        },
+        {
+          "art": "59",
+          "titulo": "Horas extras e banco de horas",
+          "resumo": "Limite de até 2h extras diárias com adicional mínimo de 50%, regras de compensação e banco de horas.",
+          "palavrasChave": [
+            "hora extra",
+            "50%",
+            "banco de horas",
+            "compensação"
+          ],
+          "paginaPdf": 25
+        },
+        {
+          "art": "59-A",
+          "titulo": "Escala 12x36",
+          "resumo": "Permite jornada de 12h seguidas por 36h de descanso mediante acordo individual escrito, convenção ou acordo coletivo.",
+          "palavrasChave": [
+            "12x36",
+            "escala",
+            "descanso"
+          ],
+          "paginaPdf": 25
+        },
+        {
+          "art": "59-B",
+          "titulo": "Irregularidade na compensação",
+          "resumo": "Se não ultrapassar a duração semanal, é devido apenas o adicional; horas extras habituais não descaracterizam o banco.",
+          "palavrasChave": [
+            "adicional",
+            "habitualidade",
+            "compensação"
+          ],
+          "paginaPdf": 26
+        },
+        {
+          "art": "60",
+          "titulo": "Prorrogação em atividade insalubre",
+          "resumo": "Exige licença prévia das autoridades para estender jornada insalubre, exceto na escala 12x36.",
+          "palavrasChave": [
+            "insalubridade",
+            "licença prévia",
+            "prorrogação"
+          ],
+          "paginaPdf": 26
+        },
+        {
+          "art": "61",
+          "titulo": "Necessidade imperiosa / força maior",
+          "resumo": "Permite exceder o limite legal por força maior ou serviços inadiáveis, independentemente de acordo coletivo.",
+          "palavrasChave": [
+            "força maior",
+            "serviço inadiável",
+            "excesso"
+          ],
+          "paginaPdf": 26
+        },
+        {
+          "art": "62",
+          "titulo": "Exceções ao controle de jornada",
+          "resumo": "Exclui do regime de jornada trabalhadores externos sem controle, cargos de gestão (gratificação >= 40%) e teletrabalho por produção/tarefa.",
+          "palavrasChave": [
+            "atividade externa",
+            "gerente",
+            "cargo de confiança",
+            "40%"
+          ],
+          "paginaPdf": 26
+        },
+        {
+          "art": "63",
+          "titulo": "Participação em lucros e comissões",
+          "resumo": "Não exclui o empregado das regras de duração do trabalho.",
+          "palavrasChave": [
+            "lucros",
+            "comissões"
+          ],
+          "paginaPdf": 26
+        },
+        {
+          "art": "64",
+          "titulo": "Salário-hora do mensalista",
+          "resumo": "Cálculo obtido dividindo o salário mensal por 30 vezes o número de horas da jornada normal.",
+          "palavrasChave": [
+            "salário-hora",
+            "mensalista",
+            "cálculo"
+          ],
+          "paginaPdf": 26
+        },
+        {
+          "art": "65",
+          "titulo": "Salário-hora do diarista",
+          "resumo": "Cálculo obtido dividindo o salário diário pelo número de horas de efetivo trabalho.",
+          "palavrasChave": [
+            "salário-hora",
+            "diarista",
+            "cálculo"
+          ],
+          "paginaPdf": 26
+        },
+        {
+          "art": "66",
+          "titulo": "Intervalo interjornada (11h)",
+          "resumo": "Garante descanso mínimo de 11 horas consecutivas entre duas jornadas de trabalho.",
+          "palavrasChave": [
+            "interjornada",
+            "11 horas",
+            "descanso"
+          ],
+          "paginaPdf": 27
+        },
+        {
+          "art": "67",
+          "titulo": "Descanso semanal remunerado (24h)",
+          "resumo": "Assegura 24 horas consecutivas de repouso semanal, preferencialmente aos domingos, com escala de revezamento quando necessário.",
+          "palavrasChave": [
+            "DSR",
+            "domingo",
+            "24 horas",
+            "revezamento"
+          ],
+          "paginaPdf": 27
+        },
+        {
+          "art": "68",
+          "titulo": "Trabalho em domingo",
+          "resumo": "Subordina o trabalho aos domingos à permissão prévia da autoridade competente (permanente ou transitória).",
+          "palavrasChave": [
+            "domingo",
+            "permissão"
+          ],
+          "paginaPdf": 27
+        },
+        {
+          "art": "69",
+          "titulo": "Regulamentação municipal",
+          "resumo": "Normas municipais sobre funcionamento de atividades não podem contrariar a CLT.",
+          "palavrasChave": [
+            "município",
+            "funcionamento"
+          ],
+          "paginaPdf": 27
+        },
+        {
+          "art": "70",
+          "titulo": "Trabalho em feriados",
+          "resumo": "Veda o trabalho em feriados nacionais e religiosos, salvo nas exceções legais (arts. 68 e 69).",
+          "palavrasChave": [
+            "feriados",
+            "proibição"
+          ],
+          "paginaPdf": 27
+        },
+        {
+          "art": "71",
+          "titulo": "Intervalo intrajornada (refeição)",
+          "resumo": "Mínimo de 1h (até 2h) para jornadas acima de 6h; 15 min entre 4h e 6h; supressão gera indenização de 50% apenas do período suprimido.",
+          "palavrasChave": [
+            "intrajornada",
+            "almoço",
+            "1 hora",
+            "15 minutos",
+            "indenização"
+          ],
+          "paginaPdf": 27
+        },
+        {
+          "art": "72",
+          "titulo": "Pausa em serviços de mecanografia",
+          "resumo": "Descanso de 10 minutos a cada 90 minutos consecutivos em serviços de datilografia, escrituração ou cálculo.",
+          "palavrasChave": [
+            "pausa",
+            "10 minutos",
+            "90 minutos",
+            "digitação"
+          ],
+          "paginaPdf": 27
+        },
+        {
+          "art": "73",
+          "titulo": "Trabalho noturno",
+          "resumo": "Adicional mínimo de 20%, hora noturna reduzida (52min30s) e período urbano das 22h às 5h.",
+          "palavrasChave": [
+            "adicional noturno",
+            "20%",
+            "52min30s",
+            "22h às 5h"
+          ],
+          "paginaPdf": 28
+        },
+        {
+          "art": "74",
+          "titulo": "Controle e registro de ponto",
+          "resumo": "Obrigatório para estabelecimentos com mais de 20 trabalhadores; permite pré-assinalação do intervalo e ponto por exceção.",
+          "palavrasChave": [
+            "ponto",
+            "20 trabalhadores",
+            "ponto por exceção",
+            "pré-assinalação"
+          ],
+          "paginaPdf": 28
+        },
+        {
+          "art": "75",
+          "titulo": "Penalidades",
+          "resumo": "Multas aplicáveis por infrações às normas do capítulo de duração do trabalho.",
+          "palavrasChave": [
+            "multa",
+            "penalidade",
+            "infração"
+          ],
+          "paginaPdf": 28
+        }
+      ]
+    },
+    {
+      "id": "intervalos-e-descanso",
+      "titulo": "Intervalos e descanso",
+      "descricao": "Intervalos intrajornada e interjornada, repouso semanal e feriados",
+      "faixa": "Arts. 66 a 71",
+      "artigos": [
+        {
+          "art": "66",
+          "titulo": "Intervalo interjornada — 11 horas",
+          "resumo": "Garante período mínimo de 11 horas consecutivas de descanso entre duas jornadas de trabalho.",
+          "palavrasChave": [
+            "interjornada",
+            "11 horas",
+            "descanso entre jornadas",
+            "intervalo entre jornadas"
+          ],
+          "paginaPdf": 27
+        },
+        {
+          "art": "67",
+          "titulo": "Descanso semanal remunerado — 24 horas",
+          "resumo": "Assegura descanso semanal de 24 horas consecutivas, preferencialmente aos domingos; prevê escala de revezamento quando o serviço exigir trabalho aos domingos.",
+          "palavrasChave": [
+            "DSR",
+            "repouso semanal",
+            "24 horas",
+            "domingo",
+            "revezamento"
+          ],
+          "paginaPdf": 27
+        },
+        {
+          "art": "68",
+          "titulo": "Trabalho aos domingos e autorização",
+          "resumo": "Submete o trabalho aos domingos à permissão prévia da autoridade competente, observadas as hipóteses legais de autorização permanente ou transitória.",
+          "palavrasChave": [
+            "domingo",
+            "trabalho aos domingos",
+            "permissão",
+            "autorização"
+          ],
+          "paginaPdf": 27
+        },
+        {
+          "art": "69",
+          "titulo": "Regulamentação municipal do funcionamento",
+          "resumo": "Determina que normas municipais sobre o funcionamento de atividades respeitem os preceitos da legislação trabalhista e não os contrariem.",
+          "palavrasChave": [
+            "município",
+            "regulamentação municipal",
+            "funcionamento",
+            "atividades"
+          ],
+          "paginaPdf": 27
+        },
+        {
+          "art": "70",
+          "titulo": "Trabalho em feriados",
+          "resumo": "Veda, como regra, o trabalho em feriados nacionais e religiosos, ressalvadas as hipóteses legais previstas na própria CLT.",
+          "palavrasChave": [
+            "feriados",
+            "feriado nacional",
+            "feriado religioso",
+            "trabalho em feriado"
+          ],
+          "paginaPdf": 27
+        },
+        {
+          "art": "71",
+          "titulo": "Intervalo intrajornada — refeição e descanso",
+          "resumo": "Estabelece intervalos para repouso ou alimentação conforme a duração do trabalho: em regra, no mínimo uma hora para jornadas superiores a seis horas e quinze minutos para jornadas entre quatro e seis horas; disciplina os efeitos da concessão parcial ou supressão.",
+          "palavrasChave": [
+            "intrajornada",
+            "almoço",
+            "refeição",
+            "alimentação",
+            "1 hora",
+            "15 minutos",
+            "intervalo para descanso",
+            "supressão do intervalo"
+          ],
+          "paginaPdf": 27
+        }
       ]
     }
   ]
