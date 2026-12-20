@@ -1,4 +1,5 @@
 const PDF_URL = './pdf/CLT_normas_correlatas_8ed.pdf';
+const OFFICIAL_PDF_URL = 'https://www2.senado.leg.br/bdsf/bitstream/handle/id/799978/CLT_normas_correlatas_8ed.pdf';
 const PDFJS_VERSION = '4.10.38';
 const statusEl = document.getElementById('status');
 const canvas = document.getElementById('pdfCanvas');
@@ -18,6 +19,17 @@ let scale = 1.15;
 let rendering = false;
 let pendingPage = null;
 let pageTextCache = new Map();
+const openFullscreenBtn = document.getElementById('openFullscreenReader');
+const fullscreenModal = document.getElementById('pdfFullscreenModal');
+const fullscreenCanvas = document.getElementById('fullscreenPdfCanvas');
+const fullscreenCtx = fullscreenCanvas.getContext('2d');
+const fullscreenPageInfo = document.getElementById('fullscreenPageInfo');
+const fullscreenTitle = document.getElementById('fullscreenPdfTitle');
+const fullscreenContext = document.getElementById('fullscreenPdfContext');
+let fullscreenScale = 1.25;
+let currentReaderContext = 'Documento completo';
+let fullscreenRendering = false;
+let fullscreenPendingPage = null;
 
 function showStatus(message, error = false) {
   statusEl.textContent = message;
@@ -30,6 +42,7 @@ function updateControls() {
   zoomIn.disabled = !pdf;
   zoomOut.disabled = !pdf;
   searchButton.disabled = !pdf;
+  if (openFullscreenBtn) openFullscreenBtn.disabled = !pdf;
 }
 async function renderPage(number) {
   if (!pdf) return;
@@ -58,13 +71,74 @@ async function renderPage(number) {
     }
   }
 }
-async function loadPdf() {
+async function renderFullscreenPage(number) {
+  if (!pdf) return;
+  if (fullscreenRendering) { fullscreenPendingPage = number; return; }
+  fullscreenRendering = true;
   try {
-    const response = await fetch(PDF_URL, { method: 'HEAD', cache: 'no-store' });
-    if (!response.ok) throw new Error('arquivo local não encontrado');
-    const pdfjs = await import(`https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build/pdf.min.mjs`);
+    const safeNumber = Math.max(1, Math.min(pdf.numPages, number));
+    const page = await pdf.getPage(safeNumber);
+    const stage = document.getElementById('fullscreenPdfStage');
+    const availableWidth = Math.max(280, stage.clientWidth - 20);
+    const baseViewport = page.getViewport({ scale: 1 });
+    const fitScale = Math.min(1.8, Math.max(.65, availableWidth / baseViewport.width));
+    const viewport = page.getViewport({ scale: Math.min(2.5, fitScale * fullscreenScale) });
+    const outputScale = Math.min(window.devicePixelRatio || 1, 2);
+    fullscreenCanvas.width = Math.floor(viewport.width * outputScale);
+    fullscreenCanvas.height = Math.floor(viewport.height * outputScale);
+    fullscreenCanvas.style.width = `${Math.floor(viewport.width)}px`;
+    fullscreenCanvas.style.height = `${Math.floor(viewport.height)}px`;
+    await page.render({ canvasContext: fullscreenCtx, transform: outputScale !== 1 ? [outputScale,0,0,outputScale,0,0] : null, viewport }).promise;
+    fullscreenPageInfo.textContent = `Página ${safeNumber} / ${pdf.numPages}`;
+    document.getElementById('fullscreenPrev').disabled = safeNumber <= 1;
+    document.getElementById('fullscreenNext').disabled = safeNumber >= pdf.numPages;
+    stage.scrollTop = 0; stage.scrollLeft = Math.max(0, (fullscreenCanvas.clientWidth - stage.clientWidth) / 2);
+  } catch (error) { fullscreenContext.textContent = `Não foi possível exibir a página: ${error.message}`; }
+  finally {
+    fullscreenRendering = false;
+    if (fullscreenPendingPage !== null) { const queued = fullscreenPendingPage; fullscreenPendingPage = null; renderFullscreenPage(queued); }
+  }
+}
+function openFullscreenReader(contextLabel = currentReaderContext) {
+  if (!pdf || !fullscreenModal) return;
+  currentReaderContext = contextLabel || currentReaderContext;
+  fullscreenTitle.textContent = 'Leitor da CLT em PDF';
+  fullscreenContext.textContent = `${currentReaderContext} · página ${pageNumber}`;
+  fullscreenModal.hidden = false;
+  document.body.classList.add('pdf-modal-open');
+  renderFullscreenPage(pageNumber);
+  document.getElementById('closeFullscreenReader').focus();
+}
+function closeFullscreenReader() {
+  fullscreenModal.hidden = true;
+  document.body.classList.remove('pdf-modal-open');
+  if (openFullscreenBtn) openFullscreenBtn.focus();
+}
+if (openFullscreenBtn) openFullscreenBtn.addEventListener('click', () => openFullscreenReader());
+document.getElementById('closeFullscreenReader').addEventListener('click', closeFullscreenReader);
+fullscreenModal.addEventListener('click', event => { if (event.target === fullscreenModal) closeFullscreenReader(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && fullscreenModal && !fullscreenModal.hidden) closeFullscreenReader(); });
+document.getElementById('fullscreenPrev').addEventListener('click', () => { if (pageNumber > 1) { pageNumber--; updateControls(); renderFullscreenPage(pageNumber); renderPage(pageNumber); fullscreenContext.textContent = `${currentReaderContext} · página ${pageNumber}`; } });
+document.getElementById('fullscreenNext').addEventListener('click', () => { if (pdf && pageNumber < pdf.numPages) { pageNumber++; updateControls(); renderFullscreenPage(pageNumber); renderPage(pageNumber); fullscreenContext.textContent = `${currentReaderContext} · página ${pageNumber}`; } });
+document.getElementById('fullscreenZoomIn').addEventListener('click', () => { fullscreenScale = Math.min(1.8, fullscreenScale + .12); renderFullscreenPage(pageNumber); });
+document.getElementById('fullscreenZoomOut').addEventListener('click', () => { fullscreenScale = Math.max(.7, fullscreenScale - .12); renderFullscreenPage(pageNumber); });
+window.addEventListener('resize', () => { if (fullscreenModal && !fullscreenModal.hidden) renderFullscreenPage(pageNumber); });
+
+async function loadPdf() {
+  let pdfjs;
+  try {
+    pdfjs = await import(`https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build/pdf.min.mjs`);
     pdfjs.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build/pdf.worker.min.mjs`;
-    pdf = await pdfjs.getDocument(PDF_URL).promise;
+    // Prioriza o arquivo versionado no próprio repositório.
+    try {
+      const localResponse = await fetch(PDF_URL, { method: 'HEAD', cache: 'no-store' });
+      if (!localResponse.ok) throw new Error('PDF local não encontrado');
+      pdf = await pdfjs.getDocument({ url: PDF_URL }).promise;
+    } catch (localError) {
+      // Se o PDF local não foi publicado, tenta a cópia oficial do Senado.
+      showStatus('PDF local indisponível. Tentando carregar a publicação oficial do Senado…');
+      pdf = await pdfjs.getDocument({ url: OFFICIAL_PDF_URL, withCredentials: false }).promise;
+    }
     showStatus(`PDF carregado. ${pdf.numPages} páginas disponíveis. Use os controles para navegar, ampliar ou pesquisar.`);
     updateControls();
     const params = new URLSearchParams(location.search);
@@ -76,6 +150,7 @@ async function loadPdf() {
       if (targetPage) {
         await renderPage(targetPage);
         showStatus(`Art. ${articleParam}: localizado no texto do PDF, página ${targetPage}. Confira o título e o contexto no documento.`);
+        currentReaderContext = `Art. ${articleParam}`;
       } else if (Number.isInteger(fallbackPage) && fallbackPage >= 1 && fallbackPage <= pdf.numPages) {
         await renderPage(fallbackPage);
         showStatus(`Não foi possível reconhecer automaticamente o cabeçalho do art. ${articleParam}. Exibindo a página de referência cadastrada (${fallbackPage}) para conferência.`);
@@ -87,7 +162,14 @@ async function loadPdf() {
       await renderPage(1);
     }
   } catch (error) {
-    showStatus('O PDF ainda não está na pasta do repositório. Adicione o arquivo original do Senado em legislacao/pdf/ com o nome CLT_normas_correlatas_8ed.pdf e publique novamente. Enquanto isso, use o botão “Abrir PDF oficial no Senado”.', true);
+    statusEl.replaceChildren(document.createTextNode('Não foi possível carregar o PDF dentro do leitor. O servidor do Senado pode impedir a leitura integrada. '));
+    const link = document.createElement('a');
+    link.href = OFFICIAL_PDF_URL;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Abrir PDF oficial do Senado em outra aba';
+    statusEl.append(link, document.createTextNode(' · Para manter o leitor integrado, publique o arquivo em legislacao/pdf/CLT_normas_correlatas_8ed.pdf.'));
+    statusEl.classList.add('error');
     updateControls();
   }
 }
@@ -157,6 +239,8 @@ async function locateTopic(item) {
   await renderPage(target);
   const excerpt = (await getPageText(target)).replace(/\s+/g,' ').slice(0,260);
   topicStatus.textContent = `${item[0]} — início localizado em ${item[2]}, página ${target} do arquivo. ${excerpt}`;
+  currentReaderContext = `${item[0]} · ${item[1]} · início em ${item[2]}`;
+  if (fullscreenContext) fullscreenContext.textContent = `${currentReaderContext} · página ${target}`;
   if(!document.body.classList.contains('embed-mode')) canvas.scrollIntoView({behavior:'smooth',block:'start'});
  } catch(e) { topicStatus.textContent='Falha ao localizar o assunto: '+e.message; }
 }

@@ -24,6 +24,9 @@ function openPdfArticle(article,title,pagePdf){
   pdfPrompt.textContent=`Localizando ${title||`art. ${article}`} no texto do PDF…`;
   const fallback = Number.isInteger(Number(pagePdf)) ? `&paginaPdf=${encodeURIComponent(pagePdf)}` : '';
   frame.src=`leitor.html?embed=1&art=${encodeURIComponent(article)}${fallback}`;
+  if (window.matchMedia('(max-width: 760px)').matches) {
+    document.querySelector('.article-pdf-pane')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
 }
 function renderArticles(section,filter=''){
   articleList.replaceChildren();

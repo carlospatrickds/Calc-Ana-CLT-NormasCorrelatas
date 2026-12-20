@@ -13,7 +13,7 @@
       </aside>
       <section class="article-pdf-pane">
         <div id="pdfPrompt" class="pdf-prompt">Selecione um artigo para abrir sua localização no PDF.</div>
-        <iframe id="articlePdfFrame" title="Visualizador da CLT" loading="lazy"></iframe>
+        <iframe id="articlePdfFrame" title="Visualizador da CLT" loading="eager"></iframe>
       </section>
     </div>
   </div>
@@ -24,7 +24,7 @@
 .clt-modal.open{display:flex}.clt-modal-panel{width:min(1500px,97vw);height:94vh;background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 70px #0005}
 .clt-modal-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 18px;border-bottom:1px solid #e2e8f0;flex:none}.clt-modal-head h2{margin:0;font-size:1.15rem}.clt-modal-head p{margin:3px 0 0;color:#64748b;font-size:.9rem}.clt-modal-close{width:40px;height:40px;border:1px solid #cbd5e1;border-radius:9px;background:#f1f5f9;color:#0f172a;font-size:1.7rem;cursor:pointer;flex:none}
 .section-modal-content{display:grid;grid-template-columns:minmax(290px,390px) 1fr;min-height:0;flex:1}.article-index{padding:16px;border-right:1px solid #e2e8f0;overflow:auto}.article-filter-label{display:block;font-weight:700;margin-bottom:7px}.article-index input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;margin-bottom:12px}.article-list{display:grid;gap:8px}.article-item{border:1px solid #e2e8f0;border-radius:10px;padding:11px;background:#fff}.article-item h3{font-size:.98rem;margin:0 0 5px;color:#1d4ed8}.article-item strong{display:block;margin-bottom:5px}.article-item p{font-size:.88rem;line-height:1.45;color:#475569;margin:0 0 9px}.article-item button{border:0;border-radius:8px;background:#2563eb;color:white;padding:8px 11px;font-weight:700;cursor:pointer}.article-item button:hover{background:#1d4ed8}.article-pdf-pane{min-width:0;display:flex;flex-direction:column;background:#f1f5f9}.pdf-prompt{padding:9px 14px;color:#475569;background:#fff;border-bottom:1px solid #e2e8f0;font-size:.9rem}.article-pdf-pane iframe{border:0;width:100%;height:100%;min-height:0;flex:1}.empty-articles{padding:12px;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:9px;font-size:.9rem}
-body.modal-open{overflow:hidden}@media(max-width:760px){.clt-modal{padding:0}.clt-modal-panel{width:100vw;height:100dvh;border-radius:0}.clt-modal-head{padding:10px 12px}.section-modal-content{grid-template-columns:1fr;grid-template-rows:minmax(220px,42%) 1fr}.article-index{border-right:0;border-bottom:1px solid #e2e8f0;padding:10px}.article-list{grid-template-columns:1fr 1fr}.article-item{padding:8px}.article-item p{font-size:.8rem}}
+body.modal-open{overflow:hidden}@media(max-width:760px){.clt-modal{padding:0}.clt-modal-panel{width:100vw;height:100dvh;height:100svh;border-radius:0}.clt-modal-head{padding:10px 12px}.section-modal-content{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,44%) minmax(0,1fr)}.article-index{min-height:0;border-right:0;border-bottom:1px solid #e2e8f0;padding:10px;overflow-y:auto}.article-list{grid-template-columns:minmax(0,1fr)}.article-item{padding:10px}.article-item p{font-size:.84rem}.article-item button{min-height:40px;padding:9px 14px}.article-pdf-pane{min-height:0}.article-pdf-pane iframe{min-height:0;height:100%;display:block}}
 
 /* Cards temáticos: degradê suave do verde ao azul em cada bloco */
 .section-card{

@@ -22,6 +22,22 @@
     .search-hit{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:#fff}
     .search-hit button{border:0;border-radius:8px;background:#eaf1ff;color:#1d4ed8;padding:8px 11px;font-weight:700;cursor:pointer}
     @media(max-width:600px){.pdf-stage{padding:7px;min-height:300px}.reader-toolbar input{width:100%}.search-hit{align-items:flex-start;flex-direction:column}}
+
+    .reader-expand{padding:7px 10px!important;font-size:.82rem!important;border-radius:8px!important;background:#f8fafc!important;color:#334155!important;border:1px solid #cbd5e1!important}
+    .reader-expand:not(:disabled){cursor:pointer}.reader-expand:not(:disabled):hover{background:#eaf1ff!important;color:#1d4ed8!important}
+    .pdf-fullscreen-modal[hidden]{display:none!important}.pdf-fullscreen-modal{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.82);padding:0;display:flex;align-items:stretch;justify-content:center}
+    .pdf-fullscreen-shell{width:100%;height:100%;background:#f1f5f9;display:flex;flex-direction:column;min-height:0}
+    .pdf-fullscreen-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid #dbe3ec;flex-shrink:0}
+    .pdf-fullscreen-heading{display:flex;flex-direction:column;min-width:0}.pdf-fullscreen-heading strong{font-size:1rem}.pdf-fullscreen-heading span{font-size:.85rem;color:#64748b;overflow-wrap:anywhere}
+    .fullscreen-close{width:42px;height:42px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:1.3rem;cursor:pointer;flex-shrink:0}
+    .pdf-fullscreen-controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:10px;background:#fff;border-bottom:1px solid #dbe3ec;flex-shrink:0}
+    .pdf-fullscreen-controls button{min-height:40px;padding:8px 13px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#0f172a;font:600 .92rem Inter,system-ui;cursor:pointer}
+    .pdf-fullscreen-controls button:disabled{opacity:.4;cursor:not-allowed}.pdf-fullscreen-controls strong{min-width:112px;text-align:center}
+    .fullscreen-pdf-stage{flex:1;min-height:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:16px;background:#334155;overscroll-behavior:contain}
+    #fullscreenPdfCanvas{display:block;max-width:none;height:auto;background:#fff;box-shadow:0 4px 22px #0005}
+    .pdf-fullscreen-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 14px;background:#fff;color:#64748b;font-size:.82rem;flex-shrink:0}.pdf-fullscreen-footer a{color:#1d4ed8}
+    body.pdf-modal-open{overflow:hidden}
+    @media(max-width:600px){.pdf-fullscreen-header{padding:8px 10px}.pdf-fullscreen-controls{gap:6px;padding:8px}.pdf-fullscreen-controls button{padding:7px 9px;min-height:42px}.fullscreen-pdf-stage{padding:8px 4px;justify-content:flex-start}.pdf-fullscreen-footer{font-size:.75rem}.reader-expand{font-size:.78rem!important}}
   </style>
   <script defer src="../assets/js/base-path.js"></script>
   <script type="module" src="leitor.js"></script>
@@ -67,6 +83,7 @@
       <button id="prevPage" type="button" disabled>← Anterior</button>
       <span class="page-info" id="pageInfo">Página — / —</span>
       <button id="nextPage" type="button" disabled>Próxima →</button>
+      <button id="openFullscreenReader" class="reader-expand" type="button" disabled aria-label="Abrir PDF em tela cheia">⛶ Tela cheia</button>
       <button id="zoomOut" type="button" disabled>− Zoom</button>
       <button id="zoomIn" type="button" disabled>+ Zoom</button>
       <a class="btn" id="downloadPdf" href="pdf/CLT_normas_correlatas_8ed.pdf" download>Baixar PDF do repositório</a>
@@ -80,6 +97,24 @@
     </div>
     <div id="searchResults" class="search-results"></div>
   </section>
+
+  <div id="pdfFullscreenModal" class="pdf-fullscreen-modal" role="dialog" aria-modal="true" aria-labelledby="fullscreenPdfTitle" hidden>
+    <div class="pdf-fullscreen-shell">
+      <header class="pdf-fullscreen-header">
+        <div class="pdf-fullscreen-heading"><strong id="fullscreenPdfTitle">Leitor da CLT</strong><span id="fullscreenPdfContext">Página do documento</span></div>
+        <button id="closeFullscreenReader" class="fullscreen-close" type="button" aria-label="Fechar leitor">✕</button>
+      </header>
+      <div class="pdf-fullscreen-controls">
+        <button id="fullscreenPrev" type="button">← Anterior</button>
+        <strong id="fullscreenPageInfo">Página — / —</strong>
+        <button id="fullscreenNext" type="button">Próxima →</button>
+        <button id="fullscreenZoomOut" type="button" aria-label="Diminuir zoom">−</button>
+        <button id="fullscreenZoomIn" type="button" aria-label="Aumentar zoom">+</button>
+      </div>
+      <div id="fullscreenPdfStage" class="fullscreen-pdf-stage"><canvas id="fullscreenPdfCanvas" aria-label="Página ampliada da CLT em PDF"></canvas></div>
+      <div class="pdf-fullscreen-footer"><span>Use Anterior e Próxima para percorrer o documento.</span><a href="pdf/CLT_normas_correlatas_8ed.pdf" download>Baixar PDF</a></div>
+    </div>
+  </div>
   <footer class="footer">Publicação original do Senado Federal. A 8ª edição está atualizada até setembro de 2025 e não substitui a consulta à legislação vigente.<br><a href="https://www2.senado.leg.br/bdsf/bitstream/handle/id/799978/CLT_normas_correlatas_8ed.pdf" target="_blank" rel="noopener">PDF oficial — Senado Federal</a> · <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" target="_blank" rel="noopener">CLT compilada — Planalto</a></footer>
 </div>
 </body>
