@@ -91,7 +91,12 @@
       setStatus(`Nome copiado: ${value}`);
     }catch(err){setStatus('Não foi possível copiar automaticamente. Selecione o nome e copie manualmente.');}
   }
-  function activateTab(btn){document.querySelectorAll('.result-tab').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.result-panel').forEach(p=>p.hidden=p.id!==btn.dataset.panel);}
+  function activateTab(btn){
+    const filter=btn.dataset.filter;
+    document.querySelectorAll('.result-tab').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+    $('missingPanel').hidden=filter==='found';
+    $('foundPanel').hidden=filter==='missing';
+  }
   function exportExcel(){
     if(!analysis||!window.XLSX){setStatus('Execute uma comparação antes de exportar.');return;}
     const wb=XLSX.utils.book_new();
@@ -135,12 +140,12 @@
     // Cartões de resumo.
     const metrics=[['PESQUISADOS',analysis.names.length,colors.navy],['ENCONTRADOS',analysis.found.length,colors.green],['NÃO ENCONTRADOS',analysis.missing.length,colors.amber],['OCORRÊNCIAS',analysis.totalOccurrences,colors.blue]];
     const gap=3,boxW=(C-gap*3)/4;metrics.forEach((m,i)=>{const x=L+i*(boxW+gap);doc.setFillColor(248,250,252);doc.setDrawColor(...colors.line);doc.roundedRect(x,y,boxW,19,2,2,'FD');doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(...m[2]);doc.text(br(m[1]),x+4,y+9);doc.setFont('helvetica','normal');doc.setFontSize(6.5);set(colors.muted);doc.text(m[0],x+4,y+15);});y+=27;
-    sectionTitle('1. NOMES ENCONTRADOS',`${analysis.found.length} nome(s) localizado(s)`,colors.green);
-    if(!analysis.found.length)paragraph('Nenhum nome foi localizado.');
-    analysis.found.forEach(x=>entry(x.name,`${x.occurrences} ocorrência(s)  •  ${x.references.join('  |  ')}`,'found'));
-    y+=5;sectionTitle('2. NOMES NÃO ENCONTRADOS',`${analysis.missing.length} nome(s) não localizado(s) no arquivo`,colors.amber);
+    sectionTitle('1. NOMES NÃO ENCONTRADOS',`${analysis.missing.length} nome(s) não localizado(s) no arquivo`,colors.amber);
     if(!analysis.missing.length)paragraph('Todos os nomes pesquisados foram localizados.');
     analysis.missing.forEach(x=>entry(x.name,'Não localizado no conteúdo textual analisado.','missing'));
+    y+=5;sectionTitle('2. NOMES ENCONTRADOS',`${analysis.found.length} nome(s) localizado(s)`,colors.green);
+    if(!analysis.found.length)paragraph('Nenhum nome foi localizado.');
+    analysis.found.forEach(x=>entry(x.name,`${x.occurrences} ocorrência(s)  •  ${x.references.join('  |  ')}`,'found'));
     y+=4;ensure(18);doc.setDrawColor(...colors.line);doc.line(L,y,W-R,y);y+=5;
     paragraph('Critério: comparação textual após normalização de acentos, maiúsculas/minúsculas e pontuação. Não há correspondência aproximada. PDFs digitalizados sem camada de texto podem exigir OCR. Revise os resultados antes de utilizá-los em procedimentos administrativos.',{size:7.5,color:colors.muted,lineHeight:3.8});
     // Rodapé numerado em todas as páginas.
@@ -154,4 +159,6 @@
   $('clearNames').addEventListener('click',()=>{$('names').value='';$('nameCount').textContent='0 nomes identificados';});
   $('resetAll').addEventListener('click',()=>{ $('names').value='';$('sourceFile').value='';$('fileInfo').textContent='Nenhum arquivo selecionado.';$('nameCount').textContent='0 nomes identificados';$('results').hidden=true;$('progress').hidden=true;analysis=null;setStatus('');});
   document.querySelectorAll('.result-tab').forEach(btn=>btn.addEventListener('click',()=>activateTab(btn)));
+  // Estado inicial: mostrar primeiro os não encontrados e, em seguida, os encontrados.
+  $('missingPanel').hidden=false;$('foundPanel').hidden=false;
 })();
