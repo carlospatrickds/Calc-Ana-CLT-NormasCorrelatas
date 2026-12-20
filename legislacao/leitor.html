@@ -17,6 +17,7 @@
     #pdfCanvas{max-width:100%;height:auto;background:white;box-shadow:0 3px 16px #0f172a55}
     .page-info{font-weight:700;min-width:115px;text-align:center}
     .source-note{font-size:.88rem;color:var(--muted)}
+    body.embed-mode{background:#f1f5f9}.embed-mode .wrap{max-width:none;padding:10px}.embed-mode .top,.embed-mode .hero,.embed-mode section.card:first-of-type,.embed-mode #clt-index,.embed-mode .footer{display:none!important}.embed-mode section.card{margin:0!important;padding:12px;box-shadow:none}.embed-mode .pdf-stage{min-height:0;height:calc(100vh - 155px);overflow:auto}.embed-mode .reader-toolbar{margin:8px 0}.embed-mode #status{margin:6px 0}.embed-mode .reader-toolbar .source-note{display:none}
     .search-results{margin-top:10px;display:grid;gap:8px}
     .search-hit{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:#fff}
     .search-hit button{border:0;border-radius:8px;background:#eaf1ff;color:#1d4ed8;padding:8px 11px;font-weight:700;cursor:pointer}
@@ -26,6 +27,7 @@
   <script type="module" src="leitor.js"></script>
 </head>
 <body>
+<script>if(new URLSearchParams(location.search).get("embed")==="1")document.body.classList.add("embed-mode");</script>
 <div class="wrap">
   <div class="top">
     <a class="brand" href="../">⚖️ CLT &amp; GRT</a>
@@ -53,7 +55,7 @@
 
   <section class="card" style="margin-top:18px" id="clt-index">
     <h2>Índice temático da CLT</h2>
-    <p class="source-note">Selecione um assunto para localizar sua ocorrência no PDF e abrir a página correspondente. A página é identificada pela leitura do próprio arquivo, sem paginação presumida.</p>
+    <p class="source-note">Filtre os assuntos e localize a seção no próprio PDF. A página é identificada pela leitura do arquivo, sem presumir números de página.</p>
     <input id="topicFilter" type="search" placeholder="Filtrar assuntos ou artigos (ex.: férias, art. 130)" aria-label="Filtrar assuntos da CLT" style="width:min(100%,420px);padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit">
     <div id="topicGroups" class="search-results"></div>
     <div id="topicStatus" class="source-note" aria-live="polite"></div>

@@ -15,12 +15,13 @@
     })();
   </script>
   <style>
-    .calculator-shell{max-width:1180px;margin:0 auto;padding:0 24px 28px}
-    .calculator-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 14px}
+    .calculator-shell{max-width:1180px;margin:0 auto;padding:0 24px 24px}
+    .calculator-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 12px}
     .calculator-actions .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-    .calculator-frame{display:block;width:100%;height:1100px;border:0;border-radius:14px;background:transparent}
-    .top{position:sticky;top:0;z-index:20;background:rgba(248,250,252,.97);backdrop-filter:blur(10px);}
-    @media(max-width:600px){.calculator-shell{padding:0 12px 20px}.calculator-frame{height:1450px}.top{position:relative}}
+    /* Altura calculada pelo conteúdo interno, sem realimentação por resize. */
+    .calculator-frame{display:block;width:100%;height:760px;border:0;border-radius:14px;background:transparent;overflow:hidden}
+    .top{position:sticky;top:0;z-index:20;background:rgba(248,250,252,.97);backdrop-filter:blur(10px)}
+    @media(max-width:600px){.calculator-shell{padding:0 12px 18px}.calculator-frame{height:1050px}.top{position:sticky}}
   </style>
 </head>
 <body>
@@ -41,31 +42,57 @@
       <a class="btn" href="/">Página inicial</a>
       <span class="muted">A navegação permanece disponível enquanto você utiliza a calculadora.</span>
     </div>
-  <main class="calculator-shell">
-    <iframe id="originalCalculator" class="calculator-frame" src="calculadora-original.html" title="Calculadora Fácil — Vantagens CLT" loading="eager"></iframe>
-  </main>
+    <main class="calculator-shell">
+      <iframe id="originalCalculator" class="calculator-frame" src="calculadora-original.html" title="Calculadora Fácil — Vantagens CLT" loading="eager"></iframe>
+    </main>
   </div>
   <script>
     (function(){
       const frame=document.getElementById('originalCalculator');
-      function resizeFrame(){
+      let resizeTimer;
+      let observer;
+      function measureFrame(){
         try{
           const doc=frame.contentDocument;
-          if(!doc)return;
-          const height=Math.max(doc.documentElement.scrollHeight,doc.body.scrollHeight,900);
-          frame.style.height=(height+12)+'px';
-        }catch(e){ frame.style.height='1400px'; }
+          if(!doc || !doc.body || !doc.documentElement) return;
+          // O documento original usa min-height:100vh. Dentro do iframe isso
+          // faria a altura crescer a cada evento resize; neutralizamos apenas
+          // essa restrição visual, sem editar o arquivo original.
+          if(!doc.getElementById('clt-grt-embed-layout')){
+            const style=doc.createElement('style');
+            style.id='clt-grt-embed-layout';
+            style.textContent='html,body{height:auto!important;min-height:0!important;} body{overflow:hidden!important;}';
+            doc.head.appendChild(style);
+          }
+          const contentHeight=Math.max(
+            doc.body.scrollHeight,
+            doc.body.offsetHeight,
+            doc.documentElement.scrollHeight
+          );
+          const target=Math.max(620,Math.ceil(contentHeight+8));
+          if(Math.abs(frame.getBoundingClientRect().height-target)>3){
+            frame.style.height=target+'px';
+          }
+        }catch(error){
+          // Em hospedagem com origem diferente, mantém uma altura fixa utilizável.
+          frame.style.height=window.matchMedia('(max-width: 600px)').matches?'1050px':'760px';
+        }
+      }
+      function scheduleMeasure(){
+        clearTimeout(resizeTimer);
+        resizeTimer=setTimeout(measureFrame,100);
       }
       frame.addEventListener('load',function(){
-        resizeFrame();
+        measureFrame();
         try{
-          const inner=frame.contentWindow;
-          inner.addEventListener('resize',resizeFrame);
-          const observer=new MutationObserver(resizeFrame);
-          observer.observe(frame.contentDocument.body,{childList:true,subtree:true,attributes:true});
-        }catch(e){}
+          const doc=frame.contentDocument;
+          observer=new MutationObserver(scheduleMeasure);
+          observer.observe(doc.body,{childList:true,subtree:true,characterData:true});
+        }catch(error){}
       });
-      window.addEventListener('resize',resizeFrame);
+      // Só reagimos ao redimensionamento da janela externa. Não ouvimos o
+      // resize do próprio iframe, evitando ciclo de crescimento infinito.
+      window.addEventListener('resize',scheduleMeasure,{passive:true});
     })();
   </script>
 </body>

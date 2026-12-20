@@ -42,3 +42,19 @@ A área `/legislacao/leitor.html` inclui um leitor integrado com navegação por
 Para exibir o PDF dentro do próprio portal, baixe o PDF original da 8ª edição diretamente do Senado e coloque-o em `legislacao/pdf/CLT_normas_correlatas_8ed.pdf`. O arquivo PDF não foi incluído neste pacote porque o servidor do Senado não liberou o download automatizado nesta execução. O leitor informa essa ausência e mantém disponível o acesso externo ao PDF oficial. O arquivo ePub já existente no repositório foi preservado sem alterações.
 
 O leitor utiliza PDF.js carregado por CDN; portanto, a primeira abertura do visualizador e a pesquisa textual dependem de conexão com a internet. PDFs compostos apenas por imagens podem exigir OCR, que não está incluído nesta versão.
+
+## Correção de layout da calculadora original
+
+A página de integração da calculadora original agora mede a altura do conteúdo sem escutar o evento `resize` do próprio iframe. A regra `min-height: 100vh` do documento original é neutralizada somente dentro da incorporação, evitando o ciclo que aumentava a altura do iframe continuamente e criava uma grande área vazia. O arquivo `calculadora-original.html` permanece inalterado.
+
+
+## Atualização do índice temático da legislação
+
+O leitor da CLT agora inclui um índice temático filtrável com localização dinâmica de assuntos no PDF, preservando a integração modal já existente na página de pesquisa, o parâmetro `?art=` e o modo incorporado (`?embed=1`). A localização lê o texto do PDF com PDF.js e não utiliza paginação presumida.
+
+Para teste local, coloque o PDF original em `legislacao/pdf/CLT_normas_correlatas_8ed.pdf` e sirva a pasta do projeto por HTTP (por exemplo, `py -m http.server 8000`). O ZIP de origem enviado não continha o PDF em si; continha o ePub original e a documentação da pasta PDF.
+
+
+### Modal de consulta por assunto
+
+Quando o leitor é aberto em modo incorporado (`embed=1`), o índice temático completo fica oculto. O modal exibe somente o visualizador de PDF e abre a localização inicial do assunto selecionado.
