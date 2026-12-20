@@ -18,7 +18,8 @@ const articleList=document.getElementById('articleList'),articleFilter=document.
 const pdfPrompt=document.getElementById('pdfPrompt');
 let sectionIndex=[];
 const normalize=s=>String(s??'').replace(/[×✕]/g,'x').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
-fetch('clt_indice_secoes.json').then(r=>{if(!r.ok)throw new Error('Não foi possível carregar o índice');return r.json();}).then(data=>{sectionIndex=data.secoes||[];render();}).catch(err=>console.warn(err));
+const indexUrl=new URL('./clt_indice_secoes.json',window.location.href);
+fetch(indexUrl).then(r=>{if(!r.ok)throw new Error(`Falha ao carregar ${indexUrl.pathname}: HTTP ${r.status}`);return r.json();}).then(data=>{sectionIndex=Array.isArray(data.secoes)?data.secoes:[];render();}).catch(err=>{console.error('Índice temático da CLT:',err);const warning=document.createElement('p');warning.className='search-empty';warning.textContent='Não foi possível carregar o índice de artigos. Verifique se clt_indice_secoes.json está publicado na pasta legislacao.';articleOut.replaceChildren(warning);});
 function openPdfArticle(article,title,pagePdf){
   pdfPrompt.textContent=`Localizando ${title||`art. ${article}`} no texto do PDF…`;
   const fallback = Number.isInteger(Number(pagePdf)) ? `&paginaPdf=${encodeURIComponent(pagePdf)}` : '';

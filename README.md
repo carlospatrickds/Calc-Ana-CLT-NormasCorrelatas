@@ -58,3 +58,11 @@ Para teste local, coloque o PDF original em `legislacao/pdf/CLT_normas_correlata
 ### Modal de consulta por assunto
 
 Quando o leitor é aberto em modo incorporado (`embed=1`), o índice temático completo fica oculto. O modal exibe somente o visualizador de PDF e abre a localização inicial do assunto selecionado.
+
+### Índice temático — Teletrabalho
+
+O índice da CLT inclui os arts. 75-A a 75-E, com resumos e palavras-chave para pesquisa e abertura individual no leitor PDF.
+
+
+### Índice temático — Férias
+Foi acrescentada a seção Férias (arts. 129 a 153), com títulos, resumos e palavras-chave por artigo. Os arts. 130-A e 141 estão identificados como revogados.

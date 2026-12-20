@@ -329,6 +329,425 @@
           "paginaPdf": 27
         }
       ]
+    },
+    {
+      "id": "trabalho-noturno",
+      "titulo": "Trabalho noturno",
+      "descricao": "Adicional noturno e hora noturna",
+      "faixa": "Art. 73",
+      "artigos": [
+        {
+          "art": "73",
+          "titulo": "Adicional noturno e hora noturna reduzida",
+          "resumo": "Estabelece, para o trabalho urbano noturno, adicional de pelo menos 20% sobre a hora diurna e considera como noturno o trabalho executado entre 22h de um dia e 5h do dia seguinte. A hora noturna é computada como 52 minutos e 30 segundos. O artigo também disciplina situações de prorrogação do trabalho noturno.",
+          "palavrasChave": [
+            "trabalho noturno",
+            "adicional noturno",
+            "20%",
+            "hora noturna",
+            "hora reduzida",
+            "52 minutos e 30 segundos",
+            "52min30s",
+            "22h às 5h",
+            "22 horas",
+            "5 horas",
+            "prorrogação do horário noturno"
+          ],
+          "paginaPdf": 28
+        }
+      ]
+    },
+    {
+      "id": "teletrabalho",
+      "titulo": "Teletrabalho",
+      "descricao": "Regras específicas do trabalho remoto",
+      "faixa": "Arts. 75-A a 75-E",
+      "artigos": [
+        {
+          "art": "75-A",
+          "titulo": "Disposições gerais sobre teletrabalho",
+          "resumo": "Estabelece que a prestação de serviços em regime de teletrabalho observa as regras específicas do capítulo próprio da CLT.",
+          "palavrasChave": [
+            "teletrabalho",
+            "trabalho remoto",
+            "regime remoto",
+            "capítulo próprio"
+          ]
+        },
+        {
+          "art": "75-B",
+          "titulo": "Conceito e características do teletrabalho",
+          "resumo": "Define o teletrabalho ou trabalho remoto como prestação de serviços fora das dependências do empregador, de maneira preponderante ou não, com uso de tecnologias de informação e comunicação, sem se confundir com trabalho externo.",
+          "palavrasChave": [
+            "conceito de teletrabalho",
+            "trabalho remoto",
+            "fora da empresa",
+            "tecnologia",
+            "TIC",
+            "comparecimento à empresa",
+            "trabalho híbrido"
+          ]
+        },
+        {
+          "art": "75-C",
+          "titulo": "Previsão contratual e alteração do regime",
+          "resumo": "Exige previsão expressa do teletrabalho no contrato individual e disciplina a alteração entre regimes presencial e remoto, observados os requisitos e prazos legais.",
+          "palavrasChave": [
+            "contrato de trabalho",
+            "previsão expressa",
+            "alteração de regime",
+            "presencial",
+            "teletrabalho",
+            "transição"
+          ]
+        },
+        {
+          "art": "75-D",
+          "titulo": "Equipamentos, infraestrutura e reembolso de despesas",
+          "resumo": "Determina que as disposições sobre aquisição, manutenção ou fornecimento de equipamentos e infraestrutura, bem como reembolso de despesas, sejam previstas em contrato escrito.",
+          "palavrasChave": [
+            "equipamentos",
+            "infraestrutura",
+            "reembolso",
+            "despesas",
+            "computador",
+            "internet",
+            "contrato escrito"
+          ]
+        },
+        {
+          "art": "75-E",
+          "titulo": "Saúde e segurança no teletrabalho",
+          "resumo": "Impõe ao empregador o dever de instruir expressa e ostensivamente os empregados sobre precauções para evitar doenças e acidentes de trabalho, com compromisso escrito do empregado de seguir as orientações.",
+          "palavrasChave": [
+            "saúde e segurança",
+            "doença ocupacional",
+            "acidente de trabalho",
+            "orientações",
+            "prevenção",
+            "responsabilidade",
+            "termo de compromisso"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ferias",
+      "titulo": "Férias",
+      "descricao": "Aquisição, concessão, pagamento e abono",
+      "faixa": "Arts. 129 a 153",
+      "artigos": [
+        {
+          "art": "129",
+          "titulo": "Direito anual a férias remuneradas",
+          "resumo": "Garante a todo empregado o direito anual ao gozo de férias, sem prejuízo da remuneração.",
+          "palavrasChave": [
+            "direito a férias",
+            "férias anuais",
+            "remuneração",
+            "descanso anual"
+          ]
+        },
+        {
+          "art": "130",
+          "titulo": "Período aquisitivo e duração conforme faltas",
+          "resumo": "Após cada período de 12 meses, define a duração das férias conforme o número de faltas injustificadas: 30, 24, 18 ou 12 dias corridos. As faltas não podem ser descontadas diretamente dos dias de férias.",
+          "palavrasChave": [
+            "período aquisitivo",
+            "12 meses",
+            "30 dias",
+            "24 dias",
+            "18 dias",
+            "12 dias",
+            "faltas injustificadas",
+            "duração das férias"
+          ]
+        },
+        {
+          "art": "130-A",
+          "titulo": "Dispositivo revogado",
+          "resumo": "Artigo revogado pela Lei nº 13.467/2017. Mantido no índice apenas para informar a situação legislativa e evitar confusão na pesquisa.",
+          "palavrasChave": [
+            "revogado",
+            "artigo revogado"
+          ],
+          "status": "revogado"
+        },
+        {
+          "art": "131",
+          "titulo": "Ausências que não reduzem as férias",
+          "resumo": "Relaciona ausências que não são consideradas faltas para a apuração da duração das férias, incluindo hipóteses legais de afastamento, maternidade, acidente e ausências justificadas.",
+          "palavrasChave": [
+            "faltas justificadas",
+            "ausências legais",
+            "licença maternidade",
+            "acidente de trabalho",
+            "afastamento",
+            "faltas que não descontam férias"
+          ]
+        },
+        {
+          "art": "132",
+          "titulo": "Serviço militar obrigatório e período aquisitivo",
+          "resumo": "Determina o cômputo do tempo anterior à apresentação para serviço militar obrigatório no período aquisitivo, se o empregado retornar no prazo legal.",
+          "palavrasChave": [
+            "serviço militar",
+            "período aquisitivo",
+            "retorno ao emprego"
+          ]
+        },
+        {
+          "art": "133",
+          "titulo": "Perda do direito a férias",
+          "resumo": "Prevê situações em que o empregado perde o direito às férias no período aquisitivo, como determinadas licenças, paralisação remunerada e recebimento de benefício previdenciário por mais de seis meses. O retorno pode iniciar novo período aquisitivo.",
+          "palavrasChave": [
+            "perda das férias",
+            "perda do direito",
+            "licença",
+            "auxílio-doença",
+            "benefício previdenciário",
+            "paralisação da empresa",
+            "novo período aquisitivo"
+          ]
+        },
+        {
+          "art": "134",
+          "titulo": "Concessão e fracionamento das férias",
+          "resumo": "Estabelece o prazo concessivo de 12 meses após a aquisição e permite, com concordância do empregado, o fracionamento em até três períodos, observados os mínimos legais e a vedação de início próxima a feriado ou repouso semanal.",
+          "palavrasChave": [
+            "período concessivo",
+            "prazo para conceder férias",
+            "fracionamento",
+            "três períodos",
+            "14 dias",
+            "5 dias",
+            "início das férias",
+            "feriado",
+            "repouso semanal"
+          ]
+        },
+        {
+          "art": "135",
+          "titulo": "Aviso e comunicação das férias",
+          "resumo": "Exige comunicação escrita ao empregado com antecedência mínima de 30 dias e disciplina os registros da concessão, inclusive em meio digital.",
+          "palavrasChave": [
+            "aviso de férias",
+            "comunicação de férias",
+            "30 dias",
+            "recibo",
+            "anotação CTPS",
+            "registro digital"
+          ]
+        },
+        {
+          "art": "136",
+          "titulo": "Época de concessão e preferência",
+          "resumo": "Define que a época das férias atende aos interesses do empregador e prevê regras específicas para membros da mesma família e empregado estudante menor de 18 anos.",
+          "palavrasChave": [
+            "época das férias",
+            "interesse do empregador",
+            "membros da família",
+            "estudante menor de 18",
+            "férias escolares"
+          ]
+        },
+        {
+          "art": "137",
+          "titulo": "Férias concedidas fora do prazo e pagamento em dobro",
+          "resumo": "Prevê o pagamento em dobro da remuneração quando as férias são concedidas após o prazo legal e disciplina a possibilidade de reclamação judicial para fixação do período.",
+          "palavrasChave": [
+            "férias em dobro",
+            "pagamento em dobro",
+            "prazo concessivo vencido",
+            "atraso nas férias",
+            "reclamação judicial"
+          ]
+        },
+        {
+          "art": "138",
+          "titulo": "Trabalho durante as férias",
+          "resumo": "Veda que o empregado preste serviços a outro empregador durante as férias, salvo quando já estiver obrigado por contrato de trabalho regularmente mantido com esse empregador.",
+          "palavrasChave": [
+            "trabalhar durante férias",
+            "outro empregador",
+            "prestação de serviços nas férias"
+          ]
+        },
+        {
+          "art": "139",
+          "titulo": "Concessão de férias coletivas",
+          "resumo": "Autoriza férias coletivas para todos os empregados ou para estabelecimentos ou setores da empresa e disciplina seu fracionamento e comunicações prévias.",
+          "palavrasChave": [
+            "férias coletivas",
+            "empresa",
+            "setor",
+            "estabelecimento",
+            "dois períodos",
+            "comunicação 15 dias"
+          ]
+        },
+        {
+          "art": "140",
+          "titulo": "Férias coletivas para empregados com menos de 12 meses",
+          "resumo": "Determina que empregados contratados há menos de 12 meses usufruam férias proporcionais na ocasião das férias coletivas, iniciando-se novo período aquisitivo.",
+          "palavrasChave": [
+            "férias proporcionais",
+            "menos de 12 meses",
+            "férias coletivas",
+            "novo período aquisitivo"
+          ]
+        },
+        {
+          "art": "141",
+          "titulo": "Dispositivo revogado",
+          "resumo": "Artigo revogado pela Lei nº 13.874/2019. Mantido no índice apenas para informar a situação legislativa.",
+          "palavrasChave": [
+            "revogado",
+            "artigo revogado"
+          ],
+          "status": "revogado"
+        },
+        {
+          "art": "142",
+          "titulo": "Remuneração das férias e médias",
+          "resumo": "Define a remuneração devida durante as férias e critérios de média para salários variáveis, tarefas, comissões e adicionais, incluindo horas extras, adicional noturno, insalubridade e periculosidade.",
+          "palavrasChave": [
+            "remuneração das férias",
+            "média salarial",
+            "salário variável",
+            "comissões",
+            "tarefas",
+            "horas extras",
+            "adicional noturno",
+            "insalubridade",
+            "periculosidade"
+          ]
+        },
+        {
+          "art": "143",
+          "titulo": "Abono pecuniário — venda de um terço das férias",
+          "resumo": "Permite ao empregado converter um terço do período de férias em abono pecuniário, observando o prazo para requerimento e as regras próprias das férias coletivas.",
+          "palavrasChave": [
+            "abono pecuniário",
+            "vender férias",
+            "venda de 10 dias",
+            "um terço",
+            "requerimento abono",
+            "15 dias"
+          ]
+        },
+        {
+          "art": "144",
+          "titulo": "Natureza do abono de férias",
+          "resumo": "Trata da não integração do abono de férias à remuneração para efeitos trabalhistas, nos limites e condições previstos no dispositivo.",
+          "palavrasChave": [
+            "natureza do abono",
+            "abono de férias",
+            "não integração à remuneração"
+          ]
+        },
+        {
+          "art": "145",
+          "titulo": "Prazo para pagamento das férias",
+          "resumo": "Determina que a remuneração das férias e, quando devido, o abono sejam pagos até dois dias antes do início do período de gozo.",
+          "palavrasChave": [
+            "pagamento das férias",
+            "dois dias antes",
+            "prazo de pagamento",
+            "recibo de férias"
+          ]
+        },
+        {
+          "art": "146",
+          "titulo": "Férias na rescisão — período adquirido",
+          "resumo": "Assegura, na cessação do contrato, o pagamento simples ou em dobro das férias já adquiridas e disciplina o pagamento proporcional do período incompleto nas hipóteses legais.",
+          "palavrasChave": [
+            "rescisão",
+            "férias vencidas",
+            "férias adquiridas",
+            "férias proporcionais",
+            "justa causa",
+            "término do contrato"
+          ]
+        },
+        {
+          "art": "147",
+          "titulo": "Férias proporcionais na dispensa sem justa causa",
+          "resumo": "Garante férias proporcionais ao empregado dispensado sem justa causa ou cujo contrato por prazo determinado termine antes de completar 12 meses.",
+          "palavrasChave": [
+            "dispensa sem justa causa",
+            "contrato por prazo determinado",
+            "férias proporcionais",
+            "rescisão antes de 12 meses"
+          ]
+        },
+        {
+          "art": "148",
+          "titulo": "Natureza salarial da remuneração de férias",
+          "resumo": "Estabelece a natureza salarial da remuneração das férias, inclusive quando devida após a cessação do contrato de trabalho.",
+          "palavrasChave": [
+            "natureza salarial",
+            "remuneração de férias",
+            "rescisão"
+          ]
+        },
+        {
+          "art": "149",
+          "titulo": "Início da prescrição das férias",
+          "resumo": "Define o marco inicial da prescrição para reclamar a concessão das férias ou o pagamento da respectiva remuneração.",
+          "palavrasChave": [
+            "prescrição",
+            "prazo prescricional",
+            "cobrança de férias",
+            "concessão de férias"
+          ]
+        },
+        {
+          "art": "150",
+          "titulo": "Disposições especiais para tripulantes",
+          "resumo": "Disciplina regras especiais de férias para tripulantes marítimos transferidos entre armadores, inclusive concessão parcelada e hipóteses específicas de suspensão ou acumulação.",
+          "palavrasChave": [
+            "tripulante",
+            "marítimo",
+            "armador",
+            "embarcadiço",
+            "férias marítimos"
+          ]
+        },
+        {
+          "art": "151",
+          "titulo": "Anotação de férias de marítimos",
+          "resumo": "Prevê a anotação das férias dos marítimos na caderneta-matrícula do tripulante, conforme a regra especial do dispositivo.",
+          "palavrasChave": [
+            "marítimos",
+            "caderneta-matrícula",
+            "anotação de férias"
+          ]
+        },
+        {
+          "art": "152",
+          "titulo": "Etapa na remuneração de férias do tripulante",
+          "resumo": "Determina acréscimo específico à remuneração do tripulante durante o gozo das férias, correspondente à etapa que estiver vencendo.",
+          "palavrasChave": [
+            "tripulante",
+            "etapa",
+            "remuneração de férias marítimos"
+          ]
+        },
+        {
+          "art": "153",
+          "titulo": "Penalidades por infrações às regras de férias",
+          "resumo": "Prevê multas administrativas por infrações ao capítulo de férias, com possibilidade de aplicação em dobro em caso de reincidência, embaraço, resistência ou fraude.",
+          "palavrasChave": [
+            "multa",
+            "penalidade",
+            "infração",
+            "fiscalização",
+            "reincidência",
+            "fraude"
+          ]
+        }
+      ]
     }
   ]
 }
