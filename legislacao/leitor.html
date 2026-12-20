@@ -37,7 +37,18 @@
     #fullscreenPdfCanvas{display:block;max-width:none;height:auto;background:#fff;box-shadow:0 4px 22px #0005}
     .pdf-fullscreen-footer{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 14px;background:#fff;color:#64748b;font-size:.82rem;flex-shrink:0}.pdf-fullscreen-footer a{color:#1d4ed8}
     body.pdf-modal-open{overflow:hidden}
-    @media(max-width:600px){.pdf-fullscreen-header{padding:8px 10px}.pdf-fullscreen-controls{gap:6px;padding:8px}.pdf-fullscreen-controls button{padding:7px 9px;min-height:42px}.fullscreen-pdf-stage{padding:8px 4px;justify-content:flex-start}.pdf-fullscreen-footer{font-size:.75rem}.reader-expand{font-size:.78rem!important}}
+    @media(max-width:600px){
+.pdf-fullscreen-header{padding:4px 8px;gap:6px;min-height:38px}
+.pdf-fullscreen-heading strong{font-size:.86rem;line-height:1.15}
+.pdf-fullscreen-heading span{font-size:.72rem;line-height:1.15}
+.fullscreen-close{width:34px;height:34px;border-radius:8px;font-size:1.05rem}
+.pdf-fullscreen-controls{gap:5px;padding:5px 6px}
+.pdf-fullscreen-controls button{padding:5px 8px;min-height:34px;font-size:.78rem}
+.pdf-fullscreen-controls strong{min-width:88px;font-size:.8rem}
+.fullscreen-pdf-stage{padding:5px 3px;justify-content:flex-start}
+.pdf-fullscreen-footer{padding:4px 8px;font-size:.7rem;gap:6px}
+.reader-expand{font-size:.78rem!important}
+}
   </style>
   <script defer src="../assets/js/base-path.js"></script>
   <script type="module" src="leitor.js"></script>
