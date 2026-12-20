@@ -11,14 +11,14 @@ const topics=[
 ["Rescisão e aviso-prévio", "Extinção contratual e aviso-prévio", "Arts. 477 a 491", 477],
 ["Negociação coletiva", "Convenções e acordos coletivos", "Arts. 611 a 625", 611]
 ];
-const q=document.getElementById('q'),out=document.getElementById('results');
+const q=document.getElementById('q'),out=document.getElementById('results'),articleOut=document.getElementById('articleResults');
 const modal=document.getElementById('cltModal'),frame=document.getElementById('articlePdfFrame');
 const closeBtn=document.getElementById('closeCltModal'),subtitle=document.getElementById('cltModalSubtitle');
 const articleList=document.getElementById('articleList'),articleFilter=document.getElementById('articleFilter');
 const pdfPrompt=document.getElementById('pdfPrompt');
 let sectionIndex=[];
-const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
-fetch('clt_indice_secoes.json').then(r=>{if(!r.ok)throw new Error('Não foi possível carregar o índice');return r.json();}).then(data=>{sectionIndex=data.secoes||[];}).catch(err=>console.warn(err));
+const normalize=s=>String(s??'').replace(/[×✕]/g,'x').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+fetch('clt_indice_secoes.json').then(r=>{if(!r.ok)throw new Error('Não foi possível carregar o índice');return r.json();}).then(data=>{sectionIndex=data.secoes||[];render();}).catch(err=>console.warn(err));
 function openPdfArticle(article,title,pagePdf){
   pdfPrompt.textContent=`Localizando ${title||`art. ${article}`} no texto do PDF…`;
   const fallback = Number.isInteger(Number(pagePdf)) ? `&paginaPdf=${encodeURIComponent(pagePdf)}` : '';
@@ -61,10 +61,40 @@ closeBtn.addEventListener('click',closeCltModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeCltModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeCltModal();});
 articleFilter.addEventListener('input',()=>{const section=sectionIndex.find(s=>normalize(s.titulo)===normalize(currentTopic?.[0]));renderArticles(section,articleFilter.value);});
+function renderQuickArticles(term){
+ articleOut.replaceChildren();
+ if(!term){return;}
+ const matches=[];
+ sectionIndex.forEach(section=>(section.artigos||[]).forEach(article=>{
+  const haystack=normalize([article.art,`artigo ${article.art}`,article.titulo,article.resumo,...(article.palavrasChave||[]),section.titulo,section.descricao].join(' '));
+  const tokens=term.split(/\s+/).filter(Boolean);
+  if(tokens.every(token=>haystack.includes(token)))matches.push({section,article});
+ }));
+ if(!matches.length){
+  const box=document.createElement('div');box.className='search-empty';box.textContent='Nenhum artigo cadastrado corresponde diretamente à busca. Tente outra palavra ou consulte os assuntos abaixo.';articleOut.append(box);return;
+ }
+ const wrap=document.createElement('section');wrap.className='quick-results';
+ const heading=document.createElement('h2');heading.textContent=`Artigos de referência (${matches.length})`;wrap.append(heading);
+ const grid=document.createElement('div');grid.className='quick-results-grid';
+ matches.slice(0,30).forEach(({section,article})=>{
+  const card=document.createElement('article');card.className='quick-result';
+  const meta=document.createElement('div');meta.className='quick-meta';meta.textContent=`${section.titulo} · ${section.faixa||''}`;
+  const h=document.createElement('h3');h.textContent=`Art. ${article.art}`;
+  const title=document.createElement('strong');title.textContent=article.titulo;
+  const summary=document.createElement('p');summary.textContent=article.resumo;
+  const button=document.createElement('button');button.type='button';button.className='btn primary';button.textContent='Abrir este artigo';
+  button.addEventListener('click',()=>{const topic=topics.find(t=>normalize(t[0])===normalize(section.titulo))||[section.titulo,section.descricao||'',section.faixa||'',article.art];openCltModal(topic);openPdfArticle(article.art,`Art. ${article.art}`,article.paginaPdf);});
+  card.append(meta,h,title,summary,button);grid.append(card);
+ });
+ wrap.append(grid);
+ if(matches.length>30){const more=document.createElement('p');more.className='muted';more.textContent=`Exibindo os primeiros 30 de ${matches.length} resultados. Refine a busca para localizar o artigo desejado.`;wrap.append(more);}
+ articleOut.append(wrap);
+}
 function render(){
- const term=normalize(q.value.trim());
+ const raw=q.value.trim(),term=normalize(raw);
+ renderQuickArticles(term);
  const rows=topics.filter(t=>normalize(t.join(' ')).includes(term));out.replaceChildren();
- if(!rows.length){out.innerHTML='<p>Nenhum assunto encontrado.</p>';return;}
+ if(!rows.length){if(!term){return;}const note=document.createElement('p');note.className='muted';note.textContent='Nenhuma seção corresponde diretamente ao termo. Veja os artigos de referência encontrados acima.';out.append(note);return;}
  rows.forEach(topic=>{
   const card=document.createElement('article');card.className='card';
   const h=document.createElement('h2');h.textContent=topic[0];
