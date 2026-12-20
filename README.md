@@ -66,3 +66,26 @@ O índice da CLT inclui os arts. 75-A a 75-E, com resumos e palavras-chave para 
 
 ### Índice temático — Férias
 Foi acrescentada a seção Férias (arts. 129 a 153), com títulos, resumos e palavras-chave por artigo. Os arts. 130-A e 141 estão identificados como revogados.
+
+
+## Índice temático — Segurança e saúde (arts. 154 a 201)
+
+Foi ampliado o arquivo `legislacao/clt_indice_secoes.json` com resumos e palavras-chave dos arts. 154 a 201, incluindo o art. 169-A da redação compilada consultada no Planalto. O PDF do Senado (8ª edição, setembro de 2025) pode não conter alterações legislativas posteriores; para redação vigente, consulte o Planalto.
+
+
+## Índice temático — Remuneração
+
+Foi acrescentada a seção Remuneração (arts. 457 a 467), com 11 entradas contendo título, resumo e palavras-chave para pesquisa direta e abertura no leitor PDF. A seção usa a busca textual do leitor para localizar cada artigo; não foram fixadas páginas presumidas.
+### Índice temático — Suspensão e interrupção
+
+Incluída a seção dos arts. 471 a 476-A, com atalhos por artigo, resumos e palavras-chave para pesquisa. A página do PDF é localizada pelo mecanismo de busca textual; não foram fixadas páginas presumidas.
+
+
+### Índice temático — Rescisão e aviso-prévio
+Foi acrescentada a seção de consulta dos arts. 477 a 491, com pesquisa por artigo, título, resumo e palavras-chave. A localização no PDF utiliza o mecanismo de busca textual já existente no leitor.
+- **Negociação coletiva (arts. 611 a 625):** convenções e acordos coletivos, prevalência do negociado, limites materiais, formalização, vigência e efeitos dos instrumentos coletivos.
+
+
+### Identificação e registro — Arts. 13 a 56
+
+Incluída seção de pesquisa sobre CTPS, anotações, valor probatório e registro de empregados. Os dispositivos revogados foram mantidos identificados como revogados para preservar a navegação pela faixa legal.

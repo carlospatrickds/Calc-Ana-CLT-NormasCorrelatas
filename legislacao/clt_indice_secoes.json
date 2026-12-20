@@ -748,6 +748,1837 @@
           ]
         }
       ]
+    },
+    {
+      "id": "seguranca-e-saude",
+      "titulo": "Segurança e saúde",
+      "descricao": "Insalubridade, periculosidade e deveres gerais",
+      "faixa": "Arts. 154 a 201",
+      "artigos": [
+        {
+          "art": "154",
+          "titulo": "Abrangência das normas de segurança e saúde",
+          "resumo": "As regras do capítulo não afastam o cumprimento de normas sanitárias, códigos locais e disposições coletivas aplicáveis.",
+          "palavrasChave": [
+            "abrangência",
+            "normas sanitárias",
+            "convenção coletiva"
+          ]
+        },
+        {
+          "art": "155",
+          "titulo": "Competências do órgão nacional",
+          "resumo": "Define atribuições do órgão nacional responsável por editar normas, coordenar e supervisionar a fiscalização de segurança e saúde no trabalho.",
+          "palavrasChave": [
+            "órgão nacional",
+            "normas regulamentadoras",
+            "fiscalização"
+          ]
+        },
+        {
+          "art": "156",
+          "titulo": "Competências da fiscalização regional",
+          "resumo": "Estabelece atribuições regionais de fiscalização, determinação de medidas corretivas e aplicação de penalidades.",
+          "palavrasChave": [
+            "fiscalização regional",
+            "autoridade trabalhista",
+            "penalidades"
+          ]
+        },
+        {
+          "art": "157",
+          "titulo": "Deveres das empresas",
+          "resumo": "Impõe às empresas cumprir e fazer cumprir as normas, instruir empregados, adotar medidas determinadas e facilitar a fiscalização.",
+          "palavrasChave": [
+            "deveres do empregador",
+            "ordens de serviço",
+            "prevenção de acidentes"
+          ]
+        },
+        {
+          "art": "158",
+          "titulo": "Deveres dos empregados",
+          "resumo": "Determina que os empregados observem as normas e colaborem com a empresa; trata da recusa injustificada às instruções e ao uso de EPI.",
+          "palavrasChave": [
+            "deveres do empregado",
+            "uso de EPI",
+            "recusa"
+          ]
+        },
+        {
+          "art": "159",
+          "titulo": "Delegação de atribuições",
+          "resumo": "Permite delegar, mediante convênio autorizado, atividades de fiscalização ou orientação em segurança e saúde no trabalho.",
+          "palavrasChave": [
+            "convênio",
+            "delegação",
+            "orientação"
+          ]
+        },
+        {
+          "art": "160",
+          "titulo": "Inspeção prévia de estabelecimentos",
+          "resumo": "Prevê inspeção e aprovação das instalações antes do início das atividades e nova inspeção diante de modificações substanciais.",
+          "palavrasChave": [
+            "inspeção prévia",
+            "instalações",
+            "início das atividades"
+          ]
+        },
+        {
+          "art": "161",
+          "titulo": "Embargo e interdição por risco grave",
+          "resumo": "Autoriza embargo de obra ou interdição de estabelecimento, setor, máquina ou equipamento diante de grave e iminente risco.",
+          "palavrasChave": [
+            "embargo",
+            "interdição",
+            "risco grave e iminente"
+          ]
+        },
+        {
+          "art": "162",
+          "titulo": "Serviços especializados em segurança e medicina",
+          "resumo": "Trata da obrigação de manter serviços especializados conforme critérios regulamentares, como porte e grau de risco.",
+          "palavrasChave": [
+            "SESMT",
+            "serviços especializados",
+            "segurança do trabalho"
+          ]
+        },
+        {
+          "art": "163",
+          "titulo": "Comissão Interna de Prevenção de Acidentes e de Assédio",
+          "resumo": "Prevê a constituição da CIPA e remete à regulamentação suas atribuições, composição e funcionamento.",
+          "palavrasChave": [
+            "CIPA",
+            "prevenção de acidentes",
+            "assédio"
+          ]
+        },
+        {
+          "art": "164",
+          "titulo": "Composição da CIPA",
+          "resumo": "Dispõe sobre a representação de empregador e empregados na CIPA e critérios de escolha dos representantes.",
+          "palavrasChave": [
+            "CIPA",
+            "representantes",
+            "eleição"
+          ]
+        },
+        {
+          "art": "165",
+          "titulo": "Proteção contra despedida arbitrária de representante da CIPA",
+          "resumo": "Protege titulares da representação dos empregados na CIPA contra despedida arbitrária, nos termos legais.",
+          "palavrasChave": [
+            "estabilidade CIPA",
+            "despedida arbitrária",
+            "representante"
+          ]
+        },
+        {
+          "art": "166",
+          "titulo": "Fornecimento de equipamento de proteção individual",
+          "resumo": "Obriga a empresa a fornecer gratuitamente EPI adequado ao risco quando as medidas gerais não forem suficientes.",
+          "palavrasChave": [
+            "EPI",
+            "equipamento de proteção individual",
+            "fornecimento gratuito"
+          ]
+        },
+        {
+          "art": "167",
+          "titulo": "Certificado de Aprovação do EPI",
+          "resumo": "Condiciona a comercialização e utilização de equipamento de proteção à indicação do Certificado de Aprovação exigido.",
+          "palavrasChave": [
+            "CA",
+            "Certificado de Aprovação",
+            "EPI"
+          ]
+        },
+        {
+          "art": "168",
+          "titulo": "Exames médicos ocupacionais",
+          "resumo": "Prevê exames médicos por conta do empregador, inclusive admissionais, demissionais e periódicos, além de regras específicas e primeiros socorros.",
+          "palavrasChave": [
+            "ASO",
+            "exame admissional",
+            "exame demissional",
+            "exame periódico",
+            "exame toxicológico"
+          ]
+        },
+        {
+          "art": "169",
+          "titulo": "Notificação de doenças relacionadas ao trabalho",
+          "resumo": "Determina a notificação de doenças profissionais ou decorrentes de condições especiais de trabalho, comprovadas ou suspeitas.",
+          "palavrasChave": [
+            "doença ocupacional",
+            "notificação compulsória",
+            "doença profissional"
+          ]
+        },
+        {
+          "art": "169-A",
+          "titulo": "Informações e conscientização sobre prevenção de doenças",
+          "resumo": "Prevê que empresas divulguem informações sobre vacinação, HPV e cânceres indicados na lei e orientem sobre acesso a diagnóstico e exames preventivos.",
+          "palavrasChave": [
+            "vacinação",
+            "HPV",
+            "câncer de mama",
+            "câncer do colo do útero",
+            "câncer de próstata",
+            "exames preventivos"
+          ]
+        },
+        {
+          "art": "170",
+          "titulo": "Requisitos de segurança das edificações",
+          "resumo": "Exige que as edificações atendam a requisitos técnicos destinados a garantir a segurança de quem nelas trabalha.",
+          "palavrasChave": [
+            "edificações",
+            "segurança predial",
+            "local de trabalho"
+          ]
+        },
+        {
+          "art": "171",
+          "titulo": "Pé-direito dos locais de trabalho",
+          "resumo": "Estabelece parâmetro geral de pé-direito e admite redução condicionada aos requisitos legais de iluminação e conforto térmico.",
+          "palavrasChave": [
+            "pé-direito",
+            "altura do teto",
+            "edificações"
+          ]
+        },
+        {
+          "art": "172",
+          "titulo": "Condições dos pisos",
+          "resumo": "Veda saliências e depressões nos pisos que prejudiquem a circulação de pessoas ou a movimentação de materiais.",
+          "palavrasChave": [
+            "pisos",
+            "circulação",
+            "queda"
+          ]
+        },
+        {
+          "art": "173",
+          "titulo": "Proteção de aberturas",
+          "resumo": "Exige proteção de aberturas em pisos e paredes para evitar queda de pessoas ou objetos.",
+          "palavrasChave": [
+            "aberturas",
+            "proteção contra quedas",
+            "segurança"
+          ]
+        },
+        {
+          "art": "174",
+          "titulo": "Conservação e segurança das áreas de circulação",
+          "resumo": "Estabelece requisitos de segurança, higiene, conservação e limpeza para paredes, escadas, rampas, passarelas, pisos e corredores.",
+          "palavrasChave": [
+            "escadas",
+            "rampas",
+            "corredores",
+            "higiene"
+          ]
+        },
+        {
+          "art": "175",
+          "titulo": "Iluminação dos locais de trabalho",
+          "resumo": "Exige iluminação natural ou artificial adequada à natureza da atividade.",
+          "palavrasChave": [
+            "iluminação",
+            "ambiente de trabalho",
+            "visibilidade"
+          ]
+        },
+        {
+          "art": "176",
+          "titulo": "Ventilação e conforto térmico",
+          "resumo": "Prevê ventilação natural compatível com o serviço e condições adequadas de conforto térmico.",
+          "palavrasChave": [
+            "ventilação",
+            "conforto térmico",
+            "ar"
+          ]
+        },
+        {
+          "art": "177",
+          "titulo": "Proteção contra frio e calor",
+          "resumo": "Prevê vestimentas, capelas, anteparos, isolamento e recursos similares para proteger trabalhadores de frio, calor e radiações térmicas.",
+          "palavrasChave": [
+            "frio",
+            "calor",
+            "radiação térmica",
+            "vestimenta"
+          ]
+        },
+        {
+          "art": "178",
+          "titulo": "Limites de conforto térmico",
+          "resumo": "Remete à regulamentação ministerial a fixação dos limites de conforto térmico nos locais de trabalho.",
+          "palavrasChave": [
+            "temperatura",
+            "conforto térmico",
+            "limites"
+          ]
+        },
+        {
+          "art": "179",
+          "titulo": "Segurança em instalações elétricas",
+          "resumo": "Remete à regulamentação das condições de segurança nas fases de produção, transmissão, distribuição e consumo de energia elétrica.",
+          "palavrasChave": [
+            "instalações elétricas",
+            "eletricidade",
+            "segurança elétrica"
+          ]
+        },
+        {
+          "art": "180",
+          "titulo": "Qualificação para serviços elétricos",
+          "resumo": "Reserva a profissionais qualificados a instalação, operação, inspeção e reparo de instalações elétricas.",
+          "palavrasChave": [
+            "eletricista",
+            "profissional qualificado",
+            "instalação elétrica"
+          ]
+        },
+        {
+          "art": "181",
+          "titulo": "Socorro em acidentes elétricos",
+          "resumo": "Exige familiaridade com métodos de socorro a pessoas acidentadas por choque elétrico.",
+          "palavrasChave": [
+            "choque elétrico",
+            "primeiros socorros",
+            "eletricidade"
+          ]
+        },
+        {
+          "art": "182",
+          "titulo": "Movimentação, armazenagem e manuseio de materiais",
+          "resumo": "Autoriza normas específicas sobre movimentação, armazenamento, manuseio, equipamentos, cargas máximas, sinalização e substâncias perigosas.",
+          "palavrasChave": [
+            "movimentação de cargas",
+            "armazenagem",
+            "manuseio",
+            "carga máxima"
+          ]
+        },
+        {
+          "art": "183",
+          "titulo": "Levantamento manual de cargas",
+          "resumo": "Exige que trabalhadores envolvidos na movimentação de materiais conheçam métodos seguros de levantamento de cargas.",
+          "palavrasChave": [
+            "levantamento de peso",
+            "ergonomia",
+            "movimentação de materiais"
+          ]
+        },
+        {
+          "art": "184",
+          "titulo": "Dispositivos de segurança em máquinas",
+          "resumo": "Exige dispositivos de partida, parada e proteção para prevenir acidentes e proíbe máquinas que não atendam aos requisitos legais.",
+          "palavrasChave": [
+            "máquinas",
+            "proteção de máquinas",
+            "dispositivo de parada"
+          ]
+        },
+        {
+          "art": "185",
+          "titulo": "Reparos e limpeza de máquinas",
+          "resumo": "Determina, como regra, que reparos, limpeza e ajustes sejam realizados com máquinas paradas.",
+          "palavrasChave": [
+            "manutenção",
+            "limpeza de máquinas",
+            "bloqueio"
+          ]
+        },
+        {
+          "art": "186",
+          "titulo": "Proteção na operação de máquinas e equipamentos",
+          "resumo": "Remete à regulamentação de proteções de partes móveis, acessos, ferramentas e medidas de segurança na operação de máquinas.",
+          "palavrasChave": [
+            "máquinas e equipamentos",
+            "partes móveis",
+            "proteção"
+          ]
+        },
+        {
+          "art": "187",
+          "titulo": "Segurança de caldeiras e recipientes sob pressão",
+          "resumo": "Exige válvulas e dispositivos de segurança para evitar que caldeiras e recipientes sob pressão excedam limites compatíveis.",
+          "palavrasChave": [
+            "caldeiras",
+            "vasos de pressão",
+            "válvula de segurança"
+          ]
+        },
+        {
+          "art": "188",
+          "titulo": "Inspeções de segurança em caldeiras",
+          "resumo": "Prevê inspeções periódicas de segurança em caldeiras e aprovação prévia de projetos nas hipóteses legais.",
+          "palavrasChave": [
+            "inspeção de caldeiras",
+            "vasos de pressão",
+            "engenheiro"
+          ]
+        },
+        {
+          "art": "189",
+          "titulo": "Conceito de atividade insalubre",
+          "resumo": "Define insalubridade pela exposição a agentes nocivos acima dos limites de tolerância, considerados natureza, intensidade e tempo de exposição.",
+          "palavrasChave": [
+            "insalubridade",
+            "agentes nocivos",
+            "limite de tolerância"
+          ]
+        },
+        {
+          "art": "190",
+          "titulo": "Regulamentação das atividades insalubres",
+          "resumo": "Atribui ao órgão competente a aprovação do quadro de atividades insalubres e a definição de critérios, limites e medidas de proteção.",
+          "palavrasChave": [
+            "NR-15",
+            "quadro de insalubridade",
+            "limites de tolerância"
+          ]
+        },
+        {
+          "art": "191",
+          "titulo": "Eliminação ou neutralização da insalubridade",
+          "resumo": "Indica medidas ambientais e equipamentos de proteção individual capazes de eliminar ou neutralizar a insalubridade nos termos legais.",
+          "palavrasChave": [
+            "neutralização",
+            "eliminação",
+            "EPI",
+            "agentes insalubres"
+          ]
+        },
+        {
+          "art": "192",
+          "titulo": "Adicional de insalubridade",
+          "resumo": "Prevê adicional de 40%, 20% ou 10%, conforme grau máximo, médio ou mínimo, observada a legislação e a interpretação aplicável.",
+          "palavrasChave": [
+            "adicional de insalubridade",
+            "40%",
+            "20%",
+            "10%",
+            "grau máximo",
+            "grau médio",
+            "grau mínimo"
+          ]
+        },
+        {
+          "art": "193",
+          "titulo": "Atividades perigosas e adicional de periculosidade",
+          "resumo": "Define hipóteses legais de periculosidade, incluindo inflamáveis, explosivos, energia elétrica, violência em segurança, agentes de trânsito e motocicleta, e prevê adicional de 30%.",
+          "palavrasChave": [
+            "periculosidade",
+            "adicional de 30%",
+            "inflamáveis",
+            "explosivos",
+            "energia elétrica",
+            "motocicleta",
+            "vigilante"
+          ]
+        },
+        {
+          "art": "194",
+          "titulo": "Cessação dos adicionais de risco",
+          "resumo": "Estabelece que o direito aos adicionais de insalubridade ou periculosidade cessa com a eliminação do risco à saúde ou integridade física.",
+          "palavrasChave": [
+            "cessação do adicional",
+            "eliminação do risco",
+            "insalubridade",
+            "periculosidade"
+          ]
+        },
+        {
+          "art": "195",
+          "titulo": "Perícia para caracterização de insalubridade e periculosidade",
+          "resumo": "Determina a caracterização e classificação por perícia técnica, nos termos legais, e disciplina requerimento e perícia judicial.",
+          "palavrasChave": [
+            "perícia técnica",
+            "médico do trabalho",
+            "engenheiro do trabalho",
+            "laudo pericial"
+          ]
+        },
+        {
+          "art": "196",
+          "titulo": "Termo inicial dos efeitos pecuniários",
+          "resumo": "Disciplina o marco a partir do qual são devidos os efeitos pecuniários decorrentes de atividades enquadradas como insalubres ou perigosas.",
+          "palavrasChave": [
+            "termo inicial",
+            "efeitos pecuniários",
+            "adicional"
+          ]
+        },
+        {
+          "art": "197",
+          "titulo": "Identificação de materiais perigosos ou nocivos",
+          "resumo": "Exige identificação de materiais e substâncias perigosos ou nocivos, com composição, recomendações de socorro e símbolo de perigo.",
+          "palavrasChave": [
+            "substâncias perigosas",
+            "rótulo",
+            "símbolo de perigo",
+            "produtos químicos"
+          ]
+        },
+        {
+          "art": "198",
+          "titulo": "Limites para remoção individual de peso",
+          "resumo": "Estabelece limite geral de peso para remoção individual de cargas, ressalvadas as disposições especiais e a regulamentação aplicável.",
+          "palavrasChave": [
+            "peso máximo",
+            "levantamento de peso",
+            "60 kg",
+            "ergonomia"
+          ]
+        },
+        {
+          "art": "199",
+          "titulo": "Assentos e postura no trabalho",
+          "resumo": "Exige assentos adequados quando a tarefa for executada sentada e prevê assentos para pausas quando o trabalho for realizado em pé.",
+          "palavrasChave": [
+            "assentos",
+            "postura",
+            "trabalho em pé",
+            "ergonomia"
+          ]
+        },
+        {
+          "art": "200",
+          "titulo": "Medidas especiais de proteção",
+          "resumo": "Autoriza normas complementares sobre riscos específicos, incluindo construção, inflamáveis, minas, incêndios, clima, agentes físicos e químicos, higiene e sinalização.",
+          "palavrasChave": [
+            "medidas de proteção",
+            "construção civil",
+            "incêndio",
+            "agentes químicos",
+            "ruído",
+            "vibração",
+            "higiene"
+          ]
+        },
+        {
+          "art": "201",
+          "titulo": "Penalidades por infrações de segurança e medicina do trabalho",
+          "resumo": "Prevê multas para infrações às normas do capítulo e agravamento ao valor máximo em caso de reincidência, embaraço ou fraude.",
+          "palavrasChave": [
+            "multa",
+            "penalidades",
+            "infração",
+            "fiscalização"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suspensao-e-interrupcao",
+      "titulo": "Suspensão e interrupção",
+      "descricao": "Efeitos dos afastamentos, ausências justificadas e suspensão do contrato de trabalho",
+      "faixa": "Arts. 471 a 476-A",
+      "artigos": [
+        {
+          "art": "Art. 471",
+          "titulo": "Vantagens asseguradas no retorno",
+          "resumo": "Garante ao empregado afastado, quando retorna, as vantagens concedidas à categoria durante sua ausência.",
+          "palavrasChave": [
+            "retorno ao trabalho",
+            "vantagens",
+            "afastamento",
+            "reintegração",
+            "benefícios da categoria"
+          ]
+        },
+        {
+          "art": "Art. 472",
+          "titulo": "Afastamento por serviço militar ou encargo público",
+          "resumo": "Disciplina os efeitos do afastamento para serviço militar ou encargo público e as condições para retorno ao cargo.",
+          "palavrasChave": [
+            "serviço militar",
+            "encargo público",
+            "reservista",
+            "retorno ao emprego",
+            "afastamento"
+          ]
+        },
+        {
+          "art": "Art. 473",
+          "titulo": "Ausências justificadas sem prejuízo do salário",
+          "resumo": "Relaciona hipóteses em que o empregado pode deixar de comparecer ao serviço sem perda do salário, observados os limites e requisitos legais.",
+          "palavrasChave": [
+            "faltas justificadas",
+            "ausência remunerada",
+            "falecimento",
+            "casamento",
+            "nascimento de filho",
+            "doação de sangue",
+            "alistamento eleitoral",
+            "consulta médica",
+            "exames preventivos"
+          ]
+        },
+        {
+          "art": "Art. 474",
+          "titulo": "Suspensão disciplinar por mais de 30 dias",
+          "resumo": "Estabelece que a suspensão do empregado por mais de 30 dias consecutivos importa rescisão injusta do contrato.",
+          "palavrasChave": [
+            "suspensão disciplinar",
+            "30 dias",
+            "rescisão indireta",
+            "penalidade",
+            "suspensão do empregado"
+          ]
+        },
+        {
+          "art": "Art. 475",
+          "titulo": "Aposentadoria por incapacidade permanente",
+          "resumo": "Trata da suspensão do contrato durante a aposentadoria por invalidez e dos efeitos do eventual cancelamento do benefício.",
+          "palavrasChave": [
+            "aposentadoria por invalidez",
+            "incapacidade permanente",
+            "suspensão contratual",
+            "retorno após aposentadoria",
+            "cancelamento do benefício"
+          ]
+        },
+        {
+          "art": "Art. 476",
+          "titulo": "Afastamento por doença ou acidente",
+          "resumo": "Considera o empregado em licença não remunerada durante o período do benefício por incapacidade, conforme a disciplina legal e previdenciária aplicável.",
+          "palavrasChave": [
+            "auxílio por incapacidade temporária",
+            "auxílio-doença",
+            "afastamento médico",
+            "benefício previdenciário",
+            "licença não remunerada",
+            "doença"
+          ]
+        },
+        {
+          "art": "Art. 476-A",
+          "titulo": "Suspensão para qualificação profissional (lay-off)",
+          "resumo": "Permite a suspensão contratual de dois a cinco meses para curso ou programa de qualificação oferecido pelo empregador, observados os requisitos legais e coletivos.",
+          "palavrasChave": [
+            "lay-off",
+            "qualificação profissional",
+            "curso de formação",
+            "suspensão do contrato",
+            "acordo coletivo",
+            "convenção coletiva",
+            "ajuda compensatória"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remuneracao",
+      "titulo": "Remuneração",
+      "descricao": "Salário, remuneração e gorjetas",
+      "faixa": "Arts. 457 a 467",
+      "artigos": [
+        {
+          "art": "457",
+          "titulo": "Composição da remuneração e gorjetas",
+          "resumo": "Define a remuneração, incluindo salário e gorjetas, discrimina parcelas salariais e não salariais e disciplina prêmios e ajuda de custo.",
+          "palavrasChave": [
+            "remuneração",
+            "salário",
+            "gorjetas",
+            "comissões",
+            "gratificações",
+            "prêmios",
+            "ajuda de custo",
+            "auxílio-alimentação"
+          ]
+        },
+        {
+          "art": "458",
+          "titulo": "Salário-utilidade (in natura)",
+          "resumo": "Trata das utilidades fornecidas habitualmente pelo empregador e indica benefícios que não integram o salário, como educação, transporte e assistência à saúde.",
+          "palavrasChave": [
+            "salário in natura",
+            "salário-utilidade",
+            "alimentação",
+            "habitação",
+            "moradia",
+            "transporte",
+            "benefícios"
+          ]
+        },
+        {
+          "art": "459",
+          "titulo": "Prazo e periodicidade do pagamento do salário",
+          "resumo": "Estabelece regras de periodicidade e prazo para pagamento do salário, inclusive o limite para pagamento mensal.",
+          "palavrasChave": [
+            "prazo de pagamento",
+            "quinto dia útil",
+            "pagamento mensal",
+            "periodicidade",
+            "salário atrasado"
+          ]
+        },
+        {
+          "art": "460",
+          "titulo": "Salário quando não houver estipulação ou prova do valor",
+          "resumo": "Define critério para fixação do salário quando não houver estipulação do valor nem prova da importância ajustada.",
+          "palavrasChave": [
+            "salário não estipulado",
+            "valor do salário",
+            "salário devido",
+            "falta de contrato"
+          ]
+        },
+        {
+          "art": "461",
+          "titulo": "Equiparação salarial",
+          "resumo": "Disciplina a igualdade salarial para trabalho de igual valor, com requisitos relativos à função, produtividade, perfeição técnica, empregador e estabelecimento.",
+          "palavrasChave": [
+            "equiparação salarial",
+            "igualdade salarial",
+            "mesma função",
+            "salário igual",
+            "discriminação salarial",
+            "plano de carreira"
+          ]
+        },
+        {
+          "art": "462",
+          "titulo": "Descontos no salário",
+          "resumo": "Veda descontos salariais, salvo hipóteses legais, adiantamentos, instrumentos coletivos e situações autorizadas, incluindo dano causado pelo empregado nos limites legais.",
+          "palavrasChave": [
+            "desconto salarial",
+            "adiantamento",
+            "dano causado pelo empregado",
+            "descontos autorizados",
+            "vale"
+          ]
+        },
+        {
+          "art": "463",
+          "titulo": "Pagamento do salário em moeda corrente",
+          "resumo": "Determina que o pagamento do salário seja feito em moeda corrente nacional, observadas as regras legais.",
+          "palavrasChave": [
+            "moeda corrente",
+            "pagamento em dinheiro",
+            "real",
+            "salário"
+          ]
+        },
+        {
+          "art": "464",
+          "titulo": "Recibo e comprovação do pagamento",
+          "resumo": "Exige recibo assinado pelo empregado como prova do pagamento, admitindo comprovante de depósito bancário nas condições legais.",
+          "palavrasChave": [
+            "recibo de pagamento",
+            "holerite",
+            "contracheque",
+            "depósito bancário",
+            "comprovante salarial"
+          ]
+        },
+        {
+          "art": "465",
+          "titulo": "Local e forma do pagamento",
+          "resumo": "Estabelece que o pagamento dos salários seja efetuado em dia útil e no local de trabalho, dentro do horário de serviço ou imediatamente após seu encerramento, salvo exceções legais.",
+          "palavrasChave": [
+            "local de pagamento",
+            "dia útil",
+            "horário de serviço",
+            "pagamento salarial"
+          ]
+        },
+        {
+          "art": "466",
+          "titulo": "Exigibilidade de comissões e percentagens",
+          "resumo": "Define quando comissões e percentagens se tornam exigíveis, inclusive nas vendas parceladas, e preserva o direito às parcelas devidas após o término do contrato.",
+          "palavrasChave": [
+            "comissões",
+            "percentagens",
+            "vendas parceladas",
+            "transação concluída",
+            "comissionista"
+          ]
+        },
+        {
+          "art": "467",
+          "titulo": "Verbas rescisórias incontroversas e acréscimo de 50%",
+          "resumo": "Na rescisão contratual, determina o pagamento da parte incontroversa das verbas rescisórias na data do comparecimento à Justiça do Trabalho, sob pena de acréscimo de 50%, observada a exceção legal para entes públicos.",
+          "palavrasChave": [
+            "multa do art. 467",
+            "verbas rescisórias",
+            "parte incontroversa",
+            "50%",
+            "rescisão",
+            "audiência trabalhista"
+          ]
+        }
+      ]
+    },
+    {
+      "art": "477",
+      "titulo": "Pagamento das verbas rescisórias e formalidades",
+      "resumo": "Estabelece procedimentos e prazos para quitação das verbas rescisórias, entrega de documentos e aplicação de multa pelo atraso, observadas as regras legais vigentes.",
+      "palavrasChave": [
+        "rescisão",
+        "verbas rescisórias",
+        "prazo de pagamento",
+        "10 dias",
+        "multa por atraso",
+        "TRCT"
+      ]
+    },
+    {
+      "art": "477-A",
+      "titulo": "Dispensa coletiva",
+      "resumo": "Equipara, para os efeitos previstos na CLT, as dispensas imotivadas individuais, plúrimas e coletivas, sem exigir autorização sindical prévia ou celebração de convenção ou acordo coletivo como condição de validade.",
+      "palavrasChave": [
+        "dispensa coletiva",
+        "demissão em massa",
+        "sindicato",
+        "autorização sindical"
+      ]
+    },
+    {
+      "art": "477-B",
+      "titulo": "Plano de Demissão Voluntária ou Incentivada",
+      "resumo": "Prevê os efeitos da adesão a plano de demissão voluntária ou incentivada previsto em convenção ou acordo coletivo, inclusive a quitação plena e irrevogável nos termos legais.",
+      "palavrasChave": [
+        "PDV",
+        "PDI",
+        "demissão voluntária",
+        "quitação",
+        "acordo coletivo"
+      ]
+    },
+    {
+      "art": "478",
+      "titulo": "Indenização por rescisão — regra histórica",
+      "resumo": "Disciplina critério indenizatório histórico relacionado ao tempo de serviço, cuja aplicação deve ser examinada em conjunto com o regime do FGTS e as regras de direito intertemporal.",
+      "palavrasChave": [
+        "indenização",
+        "tempo de serviço",
+        "regra histórica",
+        "FGTS"
+      ]
+    },
+    {
+      "art": "479",
+      "titulo": "Indenização em contrato com termo estipulado — empregador",
+      "resumo": "Prevê indenização ao empregado quando o empregador rompe antecipadamente, sem justa causa, contrato por prazo determinado abrangido pela regra, observadas as exceções legais.",
+      "palavrasChave": [
+        "contrato por prazo determinado",
+        "rescisão antecipada",
+        "indenização",
+        "metade da remuneração"
+      ]
+    },
+    {
+      "art": "480",
+      "titulo": "Rompimento antecipado pelo empregado",
+      "resumo": "Trata da indenização devida pelo empregado que rompe antecipadamente contrato por prazo determinado, quando houver prejuízo ao empregador e respeitados os limites legais.",
+      "palavrasChave": [
+        "pedido de demissão",
+        "prazo determinado",
+        "prejuízo",
+        "indenização"
+      ]
+    },
+    {
+      "art": "481",
+      "titulo": "Cláusula assecuratória de rescisão recíproca",
+      "resumo": "Determina a aplicação dos princípios relativos aos contratos por prazo indeterminado quando o contrato a termo contém cláusula que assegura a ambas as partes o direito de rescisão antecipada.",
+      "palavrasChave": [
+        "cláusula assecuratória",
+        "contrato a termo",
+        "rescisão antecipada"
+      ]
+    },
+    {
+      "art": "482",
+      "titulo": "Justa causa do empregado",
+      "resumo": "Relaciona hipóteses legais que constituem justa causa para rescisão do contrato pelo empregador.",
+      "palavrasChave": [
+        "justa causa",
+        "ato de improbidade",
+        "desídia",
+        "insubordinação",
+        "abandono de emprego"
+      ]
+    },
+    {
+      "art": "483",
+      "titulo": "Rescisão indireta",
+      "resumo": "Relaciona hipóteses em que o empregado pode considerar rescindido o contrato e pleitear as indenizações correspondentes em razão de falta grave do empregador.",
+      "palavrasChave": [
+        "rescisão indireta",
+        "falta grave do empregador",
+        "rigor excessivo",
+        "perigo manifesto",
+        "FGTS"
+      ]
+    },
+    {
+      "art": "484",
+      "titulo": "Culpa recíproca",
+      "resumo": "Prevê consequências indenizatórias específicas quando reconhecida culpa recíproca das partes na ruptura contratual.",
+      "palavrasChave": [
+        "culpa recíproca",
+        "indenização",
+        "rescisão"
+      ]
+    },
+    {
+      "art": "484-A",
+      "titulo": "Extinção por acordo entre empregado e empregador",
+      "resumo": "Disciplina a extinção do contrato por acordo, com pagamento pela metade de determinadas verbas e movimentação limitada do FGTS, sem direito ao seguro-desemprego.",
+      "palavrasChave": [
+        "rescisão por acordo",
+        "acordo entre as partes",
+        "metade do aviso",
+        "multa do FGTS 20%",
+        "saque 80%",
+        "seguro-desemprego"
+      ]
+    },
+    {
+      "art": "485",
+      "titulo": "Morte do empregador constituído em empresa individual",
+      "resumo": "Trata dos efeitos da morte do empregador constituído em empresa individual sobre a continuidade ou extinção do contrato de trabalho.",
+      "palavrasChave": [
+        "morte do empregador",
+        "empresa individual",
+        "extinção contratual"
+      ]
+    },
+    {
+      "art": "486",
+      "titulo": "Fato do príncipe",
+      "resumo": "Disciplina a hipótese em que a paralisação temporária ou definitiva do trabalho decorre de ato de autoridade municipal, estadual ou federal, ou de lei/resolução que impossibilite a continuação da atividade, nos termos legais.",
+      "palavrasChave": [
+        "fato do príncipe",
+        "factum principis",
+        "ato de autoridade",
+        "paralisação",
+        "indenização"
+      ]
+    },
+    {
+      "art": "487",
+      "titulo": "Aviso-prévio",
+      "resumo": "Estabelece a necessidade e os prazos do aviso-prévio na rescisão sem justo motivo, bem como consequências da falta de concessão e integração do período ao tempo de serviço.",
+      "palavrasChave": [
+        "aviso-prévio",
+        "30 dias",
+        "aviso indenizado",
+        "falta de aviso",
+        "tempo de serviço"
+      ]
+    },
+    {
+      "art": "488",
+      "titulo": "Redução da jornada durante o aviso-prévio",
+      "resumo": "Garante, no aviso-prévio trabalhado concedido pelo empregador, redução diária de jornada ou dispensa de comparecimento por período equivalente, sem prejuízo do salário.",
+      "palavrasChave": [
+        "redução de jornada",
+        "duas horas",
+        "sete dias corridos",
+        "aviso trabalhado"
+      ]
+    },
+    {
+      "art": "489",
+      "titulo": "Retratação do aviso-prévio",
+      "resumo": "Permite a reconsideração do aviso-prévio pela parte que o concedeu, condicionada à aceitação da outra parte, com regras para continuidade do contrato.",
+      "palavrasChave": [
+        "reconsideração",
+        "retratação",
+        "aviso-prévio"
+      ]
+    },
+    {
+      "art": "490",
+      "titulo": "Falta grave durante o aviso-prévio pelo empregador",
+      "resumo": "Prevê que o empregador que, durante o prazo do aviso-prévio, pratica ato que justifique a rescisão imediata fica sujeito às consequências legais correspondentes.",
+      "palavrasChave": [
+        "falta grave do empregador",
+        "aviso-prévio",
+        "rescisão imediata"
+      ]
+    },
+    {
+      "art": "491",
+      "titulo": "Falta grave durante o aviso-prévio pelo empregado",
+      "resumo": "Prevê a perda do direito ao restante do prazo do aviso-prévio quando o empregado comete falta grave durante sua execução, nos termos legais.",
+      "palavrasChave": [
+        "falta grave do empregado",
+        "aviso-prévio",
+        "justa causa"
+      ]
+    },
+    {
+      "id": "rescisao-e-aviso-previo",
+      "titulo": "Rescisão e aviso-prévio",
+      "descricao": "Extinção contratual, modalidades de desligamento, verbas rescisórias e aviso-prévio",
+      "faixa": "Arts. 477 a 491",
+      "artigos": [
+        {
+          "art": "477",
+          "titulo": "Pagamento das verbas rescisórias e formalidades",
+          "resumo": "Estabelece procedimentos e prazos para quitação das verbas rescisórias, entrega de documentos e aplicação de multa pelo atraso, observadas as regras legais vigentes.",
+          "palavrasChave": [
+            "rescisão",
+            "verbas rescisórias",
+            "prazo de pagamento",
+            "10 dias",
+            "multa por atraso",
+            "TRCT"
+          ]
+        },
+        {
+          "art": "477-A",
+          "titulo": "Dispensa coletiva",
+          "resumo": "Equipara, para os efeitos previstos na CLT, as dispensas imotivadas individuais, plúrimas e coletivas, sem exigir autorização sindical prévia ou celebração de convenção ou acordo coletivo como condição de validade.",
+          "palavrasChave": [
+            "dispensa coletiva",
+            "demissão em massa",
+            "sindicato",
+            "autorização sindical"
+          ]
+        },
+        {
+          "art": "477-B",
+          "titulo": "Plano de Demissão Voluntária ou Incentivada",
+          "resumo": "Prevê os efeitos da adesão a plano de demissão voluntária ou incentivada previsto em convenção ou acordo coletivo, inclusive a quitação plena e irrevogável nos termos legais.",
+          "palavrasChave": [
+            "PDV",
+            "PDI",
+            "demissão voluntária",
+            "quitação",
+            "acordo coletivo"
+          ]
+        },
+        {
+          "art": "478",
+          "titulo": "Indenização por rescisão — regra histórica",
+          "resumo": "Disciplina critério indenizatório histórico relacionado ao tempo de serviço, cuja aplicação deve ser examinada em conjunto com o regime do FGTS e as regras de direito intertemporal.",
+          "palavrasChave": [
+            "indenização",
+            "tempo de serviço",
+            "regra histórica",
+            "FGTS"
+          ]
+        },
+        {
+          "art": "479",
+          "titulo": "Indenização em contrato com termo estipulado — empregador",
+          "resumo": "Prevê indenização ao empregado quando o empregador rompe antecipadamente, sem justa causa, contrato por prazo determinado abrangido pela regra, observadas as exceções legais.",
+          "palavrasChave": [
+            "contrato por prazo determinado",
+            "rescisão antecipada",
+            "indenização",
+            "metade da remuneração"
+          ]
+        },
+        {
+          "art": "480",
+          "titulo": "Rompimento antecipado pelo empregado",
+          "resumo": "Trata da indenização devida pelo empregado que rompe antecipadamente contrato por prazo determinado, quando houver prejuízo ao empregador e respeitados os limites legais.",
+          "palavrasChave": [
+            "pedido de demissão",
+            "prazo determinado",
+            "prejuízo",
+            "indenização"
+          ]
+        },
+        {
+          "art": "481",
+          "titulo": "Cláusula assecuratória de rescisão recíproca",
+          "resumo": "Determina a aplicação dos princípios relativos aos contratos por prazo indeterminado quando o contrato a termo contém cláusula que assegura a ambas as partes o direito de rescisão antecipada.",
+          "palavrasChave": [
+            "cláusula assecuratória",
+            "contrato a termo",
+            "rescisão antecipada"
+          ]
+        },
+        {
+          "art": "482",
+          "titulo": "Justa causa do empregado",
+          "resumo": "Relaciona hipóteses legais que constituem justa causa para rescisão do contrato pelo empregador.",
+          "palavrasChave": [
+            "justa causa",
+            "ato de improbidade",
+            "desídia",
+            "insubordinação",
+            "abandono de emprego"
+          ]
+        },
+        {
+          "art": "483",
+          "titulo": "Rescisão indireta",
+          "resumo": "Relaciona hipóteses em que o empregado pode considerar rescindido o contrato e pleitear as indenizações correspondentes em razão de falta grave do empregador.",
+          "palavrasChave": [
+            "rescisão indireta",
+            "falta grave do empregador",
+            "rigor excessivo",
+            "perigo manifesto",
+            "FGTS"
+          ]
+        },
+        {
+          "art": "484",
+          "titulo": "Culpa recíproca",
+          "resumo": "Prevê consequências indenizatórias específicas quando reconhecida culpa recíproca das partes na ruptura contratual.",
+          "palavrasChave": [
+            "culpa recíproca",
+            "indenização",
+            "rescisão"
+          ]
+        },
+        {
+          "art": "484-A",
+          "titulo": "Extinção por acordo entre empregado e empregador",
+          "resumo": "Disciplina a extinção do contrato por acordo, com pagamento pela metade de determinadas verbas e movimentação limitada do FGTS, sem direito ao seguro-desemprego.",
+          "palavrasChave": [
+            "rescisão por acordo",
+            "acordo entre as partes",
+            "metade do aviso",
+            "multa do FGTS 20%",
+            "saque 80%",
+            "seguro-desemprego"
+          ]
+        },
+        {
+          "art": "485",
+          "titulo": "Morte do empregador constituído em empresa individual",
+          "resumo": "Trata dos efeitos da morte do empregador constituído em empresa individual sobre a continuidade ou extinção do contrato de trabalho.",
+          "palavrasChave": [
+            "morte do empregador",
+            "empresa individual",
+            "extinção contratual"
+          ]
+        },
+        {
+          "art": "486",
+          "titulo": "Fato do príncipe",
+          "resumo": "Disciplina a hipótese em que a paralisação temporária ou definitiva do trabalho decorre de ato de autoridade municipal, estadual ou federal, ou de lei/resolução que impossibilite a continuação da atividade, nos termos legais.",
+          "palavrasChave": [
+            "fato do príncipe",
+            "factum principis",
+            "ato de autoridade",
+            "paralisação",
+            "indenização"
+          ]
+        },
+        {
+          "art": "487",
+          "titulo": "Aviso-prévio",
+          "resumo": "Estabelece a necessidade e os prazos do aviso-prévio na rescisão sem justo motivo, bem como consequências da falta de concessão e integração do período ao tempo de serviço.",
+          "palavrasChave": [
+            "aviso-prévio",
+            "30 dias",
+            "aviso indenizado",
+            "falta de aviso",
+            "tempo de serviço"
+          ]
+        },
+        {
+          "art": "488",
+          "titulo": "Redução da jornada durante o aviso-prévio",
+          "resumo": "Garante, no aviso-prévio trabalhado concedido pelo empregador, redução diária de jornada ou dispensa de comparecimento por período equivalente, sem prejuízo do salário.",
+          "palavrasChave": [
+            "redução de jornada",
+            "duas horas",
+            "sete dias corridos",
+            "aviso trabalhado"
+          ]
+        },
+        {
+          "art": "489",
+          "titulo": "Retratação do aviso-prévio",
+          "resumo": "Permite a reconsideração do aviso-prévio pela parte que o concedeu, condicionada à aceitação da outra parte, com regras para continuidade do contrato.",
+          "palavrasChave": [
+            "reconsideração",
+            "retratação",
+            "aviso-prévio"
+          ]
+        },
+        {
+          "art": "490",
+          "titulo": "Falta grave durante o aviso-prévio pelo empregador",
+          "resumo": "Prevê que o empregador que, durante o prazo do aviso-prévio, pratica ato que justifique a rescisão imediata fica sujeito às consequências legais correspondentes.",
+          "palavrasChave": [
+            "falta grave do empregador",
+            "aviso-prévio",
+            "rescisão imediata"
+          ]
+        },
+        {
+          "art": "491",
+          "titulo": "Falta grave durante o aviso-prévio pelo empregado",
+          "resumo": "Prevê a perda do direito ao restante do prazo do aviso-prévio quando o empregado comete falta grave durante sua execução, nos termos legais.",
+          "palavrasChave": [
+            "falta grave do empregado",
+            "aviso-prévio",
+            "justa causa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negociacao-coletiva",
+      "titulo": "Negociação coletiva",
+      "descricao": "Convenções e acordos coletivos de trabalho, negociação sindical e seus efeitos",
+      "faixa": "Arts. 611 a 625",
+      "artigos": [
+        {
+          "art": "611",
+          "titulo": "Conceito de convenção e acordo coletivo",
+          "resumo": "Define a convenção coletiva celebrada entre sindicatos e prevê a possibilidade de acordo coletivo entre sindicato profissional e uma ou mais empresas.",
+          "palavrasChave": [
+            "convenção coletiva",
+            "acordo coletivo",
+            "sindicatos",
+            "categoria profissional",
+            "categoria econômica"
+          ]
+        },
+        {
+          "art": "611-A",
+          "titulo": "Prevalência do negociado sobre o legislado",
+          "resumo": "Relaciona matérias em que convenções e acordos coletivos podem prevalecer sobre a lei, observados os limites legais e constitucionais.",
+          "palavrasChave": [
+            "negociado sobre o legislado",
+            "prevalência",
+            "jornada",
+            "banco de horas",
+            "intervalo",
+            "negociação coletiva"
+          ]
+        },
+        {
+          "art": "611-B",
+          "titulo": "Direitos que não podem ser reduzidos ou suprimidos",
+          "resumo": "Enumera direitos cuja supressão ou redução por convenção ou acordo coletivo constitui objeto ilícito de negociação.",
+          "palavrasChave": [
+            "direitos indisponíveis",
+            "limites da negociação",
+            "supressão de direitos",
+            "redução de direitos",
+            "objeto ilícito"
+          ]
+        },
+        {
+          "art": "612",
+          "titulo": "Deliberação para celebração de instrumento coletivo",
+          "resumo": "Estabelece requisitos de deliberação em assembleia para que sindicatos celebrem convenções ou acordos coletivos.",
+          "palavrasChave": [
+            "assembleia geral",
+            "quórum",
+            "deliberação sindical",
+            "aprovação"
+          ]
+        },
+        {
+          "art": "613",
+          "titulo": "Cláusulas obrigatórias dos instrumentos coletivos",
+          "resumo": "Indica o conteúdo que deve constar nas convenções e nos acordos coletivos, incluindo identificação das partes, vigência, categorias abrangidas e condições ajustadas.",
+          "palavrasChave": [
+            "cláusulas obrigatórias",
+            "conteúdo",
+            "vigência",
+            "categorias abrangidas",
+            "instrumento coletivo"
+          ]
+        },
+        {
+          "art": "614",
+          "titulo": "Depósito, registro e vigência",
+          "resumo": "Disciplina o depósito dos instrumentos coletivos, o início de sua vigência e o limite temporal de duração.",
+          "palavrasChave": [
+            "depósito",
+            "registro",
+            "vigência",
+            "prazo de duração",
+            "dois anos",
+            "ultratividade"
+          ]
+        },
+        {
+          "art": "615",
+          "titulo": "Prorrogação, revisão, denúncia ou revogação",
+          "resumo": "Prevê os procedimentos para prorrogar, rever, denunciar ou revogar convenção ou acordo coletivo.",
+          "palavrasChave": [
+            "prorrogação",
+            "revisão",
+            "denúncia",
+            "revogação",
+            "assembleia"
+          ]
+        },
+        {
+          "art": "616",
+          "titulo": "Dever de negociar e atuação da Justiça do Trabalho",
+          "resumo": "Trata do dever de negociação coletiva e das providências relacionadas à recusa de negociação e ao dissídio coletivo.",
+          "palavrasChave": [
+            "dever de negociar",
+            "recusa",
+            "negociação sindical",
+            "dissídio coletivo"
+          ]
+        },
+        {
+          "art": "617",
+          "titulo": "Negociação direta pelos trabalhadores",
+          "resumo": "Disciplina hipótese de participação direta dos empregados na negociação quando não houver atuação sindical nos termos previstos no dispositivo.",
+          "palavrasChave": [
+            "negociação direta",
+            "sindicato",
+            "federação",
+            "confederação",
+            "trabalhadores"
+          ]
+        },
+        {
+          "art": "618",
+          "titulo": "Aplicação das condições negociadas",
+          "resumo": "Dispõe sobre a aplicação das condições estabelecidas em convenção ou acordo coletivo às relações individuais de trabalho, observada a legislação vigente.",
+          "palavrasChave": [
+            "aplicação",
+            "condições negociadas",
+            "relações individuais",
+            "instrumento coletivo"
+          ]
+        },
+        {
+          "art": "619",
+          "titulo": "Vedação a cláusula individual contrária",
+          "resumo": "Estabelece a nulidade de disposição de contrato individual que contrarie normas de convenção ou acordo coletivo aplicável.",
+          "palavrasChave": [
+            "contrato individual",
+            "nulidade",
+            "cláusula contrária",
+            "norma coletiva"
+          ]
+        },
+        {
+          "art": "620",
+          "titulo": "Prevalência do acordo coletivo sobre a convenção",
+          "resumo": "Determina que as condições estabelecidas em acordo coletivo prevalecem sobre as estipuladas em convenção coletiva.",
+          "palavrasChave": [
+            "acordo coletivo",
+            "convenção coletiva",
+            "prevalência",
+            "conflito entre normas coletivas"
+          ]
+        },
+        {
+          "art": "621",
+          "titulo": "Comissões mistas e participação nos lucros",
+          "resumo": "Permite incluir nos instrumentos coletivos disposições sobre comissões mistas de consulta e colaboração e participação nos lucros.",
+          "palavrasChave": [
+            "comissões mistas",
+            "participação nos lucros",
+            "PLR",
+            "colaboração"
+          ]
+        },
+        {
+          "art": "622",
+          "titulo": "Multa por descumprimento de norma coletiva",
+          "resumo": "Prevê multa para empregados e empresas que ajustarem contratos individuais em desacordo com convenção ou acordo aplicável, com limite específico para a multa do empregado.",
+          "palavrasChave": [
+            "multa",
+            "descumprimento",
+            "contrato individual",
+            "norma coletiva"
+          ]
+        },
+        {
+          "art": "623",
+          "titulo": "Nulidade de cláusula contrária à política econômico-financeira",
+          "resumo": "Trata da nulidade de disposição coletiva que contrarie proibição ou norma disciplinadora da política econômico-financeira ou salarial indicada no dispositivo.",
+          "palavrasChave": [
+            "nulidade",
+            "política econômico-financeira",
+            "política salarial",
+            "cláusula coletiva"
+          ]
+        },
+        {
+          "art": "624",
+          "titulo": "Reajuste salarial sujeito à autorização de autoridade pública",
+          "resumo": "Disciplina a eficácia de cláusula de aumento ou reajuste salarial que implique elevação de tarifas ou preços sujeitos à fixação por autoridade pública.",
+          "palavrasChave": [
+            "reajuste salarial",
+            "tarifas",
+            "preços controlados",
+            "autoridade pública"
+          ]
+        },
+        {
+          "art": "625",
+          "titulo": "Competência da Justiça do Trabalho",
+          "resumo": "Estabelece que controvérsias resultantes da aplicação de convenção ou acordo coletivo celebrado nos termos do título serão dirimidas pela Justiça do Trabalho.",
+          "palavrasChave": [
+            "controvérsias",
+            "aplicação",
+            "Justiça do Trabalho",
+            "convenção coletiva",
+            "acordo coletivo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identificacao-e-registro",
+      "titulo": "Identificação e registro",
+      "descricao": "CTPS, anotações profissionais e registro de empregados",
+      "faixa": "Arts. 13 a 56",
+      "artigos": [
+        {
+          "art": "13",
+          "titulo": "Obrigatoriedade da CTPS",
+          "resumo": "Estabelece a obrigatoriedade da Carteira de Trabalho para o exercício de emprego, inclusive rural e temporário, e de atividade profissional remunerada por conta própria.",
+          "palavrasChave": [
+            "CTPS",
+            "carteira de trabalho",
+            "identificação profissional",
+            "emprego rural",
+            "trabalho temporário"
+          ]
+        },
+        {
+          "art": "14",
+          "titulo": "Emissão da CTPS",
+          "resumo": "Prevê a emissão da CTPS preferencialmente em meio eletrônico e disciplina hipóteses excepcionais de emissão física.",
+          "palavrasChave": [
+            "CTPS digital",
+            "emissão",
+            "carteira física",
+            "meio eletrônico"
+          ]
+        },
+        {
+          "art": "15",
+          "titulo": "Procedimentos para emissão",
+          "resumo": "Remete a regulamento os procedimentos para emissão da CTPS, privilegiando o formato eletrônico.",
+          "palavrasChave": [
+            "emissão da carteira",
+            "procedimentos",
+            "CTPS eletrônica"
+          ]
+        },
+        {
+          "art": "16",
+          "titulo": "Identificação pelo CPF",
+          "resumo": "Define o CPF como identificação única do empregado na CTPS.",
+          "palavrasChave": [
+            "CPF",
+            "identificação única",
+            "CTPS digital"
+          ]
+        },
+        {
+          "art": "17",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "18",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "19",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "20",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "21",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "22",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "23",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "24",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "25",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "26",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "27",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "28",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "29",
+          "titulo": "Prazo e conteúdo das anotações",
+          "resumo": "Determina prazo de cinco dias úteis para anotação da admissão, remuneração e condições especiais; veda registros desabonadores e disciplina o acesso às informações digitais.",
+          "palavrasChave": [
+            "anotação da CTPS",
+            "5 dias úteis",
+            "data de admissão",
+            "remuneração",
+            "condições especiais",
+            "CTPS digital",
+            "anotação desabonadora"
+          ]
+        },
+        {
+          "art": "29-A",
+          "titulo": "Multa por falta de anotação",
+          "resumo": "Estabelece multa por infração às obrigações de anotação previstas no caput e no § 1º do art. 29.",
+          "palavrasChave": [
+            "multa",
+            "falta de anotação",
+            "CTPS",
+            "empregador"
+          ]
+        },
+        {
+          "art": "29-B",
+          "titulo": "Multa por falta de anotações periódicas",
+          "resumo": "Prevê multa por empregado prejudicado quando não forem realizadas as anotações previstas no § 2º do art. 29.",
+          "palavrasChave": [
+            "multa",
+            "anotações periódicas",
+            "data-base",
+            "solicitação do trabalhador",
+            "rescisão contratual"
+          ]
+        },
+        {
+          "art": "30",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "31",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "32",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "33",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "34",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "35",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "36",
+          "titulo": "Reclamação por falta ou recusa de anotação",
+          "resumo": "Permite ao empregado apresentar reclamação quando o empregador se recusa a fazer as anotações na CTPS ou a devolver o documento recebido.",
+          "palavrasChave": [
+            "recusa de anotação",
+            "reclamação",
+            "devolução da CTPS",
+            "sindicato"
+          ]
+        },
+        {
+          "art": "37",
+          "titulo": "Procedimento da reclamação",
+          "resumo": "Disciplina a instrução da reclamação apresentada por falta ou recusa de anotação e a notificação do empregador.",
+          "palavrasChave": [
+            "procedimento administrativo",
+            "notificação",
+            "anotação da CTPS"
+          ]
+        },
+        {
+          "art": "38",
+          "titulo": "Defesa do empregador",
+          "resumo": "Prevê termo de comparecimento e prazo de 48 horas para apresentação de defesa quando o empregador comparece, mas recusa as anotações reclamadas.",
+          "palavrasChave": [
+            "defesa",
+            "48 horas",
+            "recusa de anotação"
+          ]
+        },
+        {
+          "art": "39",
+          "titulo": "Anotação administrativa ou judicial",
+          "resumo": "Disciplina a atuação administrativa e o encaminhamento à Justiça do Trabalho quando houver controvérsia sobre a existência do vínculo ou impossibilidade de anotação pela via administrativa.",
+          "palavrasChave": [
+            "falta de registro",
+            "anotação judicial",
+            "vínculo de emprego",
+            "fiscalização"
+          ]
+        },
+        {
+          "art": "40",
+          "titulo": "Valor probatório da CTPS",
+          "resumo": "Indica situações em que a CTPS regularmente emitida e anotada serve como prova, inclusive em controvérsias sobre salário, férias e tempo de serviço.",
+          "palavrasChave": [
+            "prova",
+            "valor probatório",
+            "salário",
+            "férias",
+            "tempo de serviço"
+          ]
+        },
+        {
+          "art": "41",
+          "titulo": "Registro obrigatório de empregados",
+          "resumo": "Obriga o empregador a registrar os trabalhadores em livro, ficha ou sistema eletrônico e a manter dados relevantes do contrato.",
+          "palavrasChave": [
+            "registro de empregados",
+            "livro de registro",
+            "ficha de registro",
+            "sistema eletrônico",
+            "dados contratuais"
+          ]
+        },
+        {
+          "art": "42",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "43",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "44",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "45",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "46",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "47",
+          "titulo": "Multa por empregado não registrado",
+          "resumo": "Prevê multa administrativa pela manutenção de empregado sem registro, com tratamento específico para microempresa e empresa de pequeno porte.",
+          "palavrasChave": [
+            "empregado não registrado",
+            "multa administrativa",
+            "registro",
+            "microempresa",
+            "empresa de pequeno porte"
+          ]
+        },
+        {
+          "art": "47-A",
+          "titulo": "Multa por informações incompletas no registro",
+          "resumo": "Prevê multa pela falta de informações exigidas no registro de empregados.",
+          "palavrasChave": [
+            "registro incompleto",
+            "informações obrigatórias",
+            "multa"
+          ]
+        },
+        {
+          "art": "48",
+          "titulo": "Aplicação das multas da seção",
+          "resumo": "Define a autoridade administrativa competente para aplicar as multas previstas na seção relativa ao registro de empregados.",
+          "palavrasChave": [
+            "multa",
+            "autoridade administrativa",
+            "fiscalização"
+          ]
+        },
+        {
+          "art": "49",
+          "titulo": "Falsidade relativa à CTPS",
+          "resumo": "Tipifica condutas de falsidade relacionadas à emissão, substituição ou anotação da CTPS e ao registro de empregados, com remissão ao Código Penal.",
+          "palavrasChave": [
+            "falsidade",
+            "CTPS falsa",
+            "registro falso",
+            "data de admissão"
+          ]
+        },
+        {
+          "art": "50",
+          "titulo": "Comunicação de falsidade",
+          "resumo": "Determina que a falsidade comprovada em declarações ou anotações da CTPS seja comunicada à autoridade que emitiu o documento.",
+          "palavrasChave": [
+            "falsidade",
+            "declaração falsa",
+            "anotação falsa",
+            "comunicação"
+          ]
+        },
+        {
+          "art": "51",
+          "titulo": "Comercialização de carteira falsa",
+          "resumo": "Prevê multa para quem vender ou expuser à venda carteira igual ou semelhante ao modelo oficialmente adotado.",
+          "palavrasChave": [
+            "venda de carteira falsa",
+            "comercialização",
+            "multa"
+          ]
+        },
+        {
+          "art": "52",
+          "titulo": "Extravio ou inutilização da CTPS",
+          "resumo": "Prevê penalidade quando o extravio ou a inutilização da CTPS ocorrer por culpa da empresa.",
+          "palavrasChave": [
+            "extravio",
+            "inutilização",
+            "CTPS",
+            "culpa da empresa",
+            "multa"
+          ]
+        },
+        {
+          "art": "53",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "54",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        },
+        {
+          "art": "55",
+          "titulo": "Infração à obrigatoriedade da CTPS",
+          "resumo": "Prevê multa para a empresa que infringir o art. 13 e seus parágrafos, relativos à obrigatoriedade da CTPS.",
+          "palavrasChave": [
+            "obrigatoriedade da CTPS",
+            "art. 13",
+            "multa"
+          ]
+        },
+        {
+          "art": "56",
+          "titulo": "(Revogado)",
+          "resumo": "Dispositivo revogado. Mantido no índice para preservar a sequência legal.",
+          "palavrasChave": [
+            "revogado"
+          ]
+        }
+      ]
     }
   ]
 }

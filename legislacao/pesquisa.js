@@ -97,7 +97,7 @@ function render(){
  const rows=topics.filter(t=>normalize(t.join(' ')).includes(term));out.replaceChildren();
  if(!rows.length){if(!term){return;}const note=document.createElement('p');note.className='muted';note.textContent='Nenhuma seção corresponde diretamente ao termo. Veja os artigos de referência encontrados acima.';out.append(note);return;}
  rows.forEach(topic=>{
-  const card=document.createElement('article');card.className='card';
+  const card=document.createElement('article');card.className='card section-card';
   const h=document.createElement('h2');h.textContent=topic[0];
   const desc=document.createElement('p');desc.textContent=topic[1];
   const range=document.createElement('p');const strong=document.createElement('b');strong.textContent=topic[2];range.append(strong);
