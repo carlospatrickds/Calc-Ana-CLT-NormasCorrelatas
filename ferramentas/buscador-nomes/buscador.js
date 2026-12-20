@@ -75,10 +75,21 @@
     } catch(err){console.error(err);setStatus(`Não foi possível processar o arquivo: ${err.message || err}`);}
     finally{$('runSearch').disabled=false;}
   }
+  const copyIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>';
+  function copyButton(name){return `<button class="copy-name" type="button" data-copy-name="${escapeHtml(name)}" aria-label="Copiar ${escapeHtml(name)}" title="Copiar nome">${copyIcon}<span>Copiar</span></button>`;}
   function render(data){
     $('results').hidden=false;$('totalNames').textContent=br(data.names.length);$('foundNames').textContent=br(data.found.length);$('missingNames').textContent=br(data.missing.length);$('occurrences').textContent=br(data.totalOccurrences);
-    $('foundBody').innerHTML=data.found.length?data.found.map(item=>`<tr><td>${escapeHtml(item.name)}</td><td>${br(item.occurrences)}</td><td class="refs">${item.references.map(ref=>`<span class="ref-item">${escapeHtml(ref)}</span>`).join('')}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">Nenhum nome foi localizado.</td></tr>';
-    $('missingBody').innerHTML=data.missing.length?data.missing.map(item=>`<tr><td>${escapeHtml(item.name)}</td><td>Não localizado</td></tr>`).join(''):'<tr><td colspan="2" class="empty">Todos os nomes foram localizados.</td></tr>';
+    $('foundBody').innerHTML=data.found.length?data.found.map(item=>`<tr><td><div class="name-cell"><span>${escapeHtml(item.name)}</span>${copyButton(item.name)}</div></td><td>${br(item.occurrences)}</td><td class="refs">${item.references.map(ref=>`<span class="ref-item">${escapeHtml(ref)}</span>`).join('')}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">Nenhum nome foi localizado.</td></tr>';
+    $('missingBody').innerHTML=data.missing.length?data.missing.map(item=>`<tr><td><div class="name-cell"><span>${escapeHtml(item.name)}</span>${copyButton(item.name)}</div></td><td><span class="status-missing">Não localizado</span></td></tr>`).join(''):'<tr><td colspan="2" class="empty">Todos os nomes foram localizados.</td></tr>';
+  }
+  async function copyName(button){
+    const value=button.dataset.copyName||'';
+    try{
+      if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
+      else {const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('Cópia indisponível');}
+      const label=button.querySelector('span');if(label){const previous=label.textContent;label.textContent='Copiado';button.classList.add('copied');setTimeout(()=>{label.textContent=previous;button.classList.remove('copied');},1400);}
+      setStatus(`Nome copiado: ${value}`);
+    }catch(err){setStatus('Não foi possível copiar automaticamente. Selecione o nome e copie manualmente.');}
   }
   function activateTab(btn){document.querySelectorAll('.result-tab').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.result-panel').forEach(p=>p.hidden=p.id!==btn.dataset.panel);}
   function exportExcel(){
@@ -97,20 +108,49 @@
   }
   function exportPdf(){
     if(!analysis||!window.jspdf){setStatus('Execute uma comparação antes de exportar.');return;}
-    const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const pageW=210,margin=14;let y=18;
-    const line=(text,indent=0)=>{const lines=doc.splitTextToSize(String(text),pageW-margin*2-indent);if(y+lines.length*5>282){doc.addPage();y=18;}doc.text(lines,margin+indent,y);y+=lines.length*5;};
-    doc.setFont('helvetica','bold');doc.setFontSize(16);line('Relatório de conferência de nomes');doc.setFont('helvetica','normal');doc.setFontSize(9);line(`Arquivo analisado: ${analysis.fileName}`);line(`Data: ${analysis.processedAt.toLocaleString('pt-BR')}`);line(`Nomes pesquisados: ${analysis.names.length} | Encontrados: ${analysis.found.length} | Não encontrados: ${analysis.missing.length} | Ocorrências: ${analysis.totalOccurrences}`);y+=4;
-    doc.setFont('helvetica','bold');doc.setFontSize(12);line('NOMES ENCONTRADOS');doc.setFont('helvetica','normal');doc.setFontSize(9);
-    if(!analysis.found.length)line('Nenhum nome localizado.');
-    analysis.found.forEach(x=>{line(`${x.name} — ${x.occurrences} ocorrência(s)`,2);x.references.forEach(ref=>line(`• ${ref}`,6));});
-    y+=4;doc.setFont('helvetica','bold');doc.setFontSize(12);line('NOMES NÃO ENCONTRADOS');doc.setFont('helvetica','normal');doc.setFontSize(9);
-    if(!analysis.missing.length)line('Todos os nomes foram localizados.');analysis.missing.forEach(x=>line(x.name,2));
-    y+=5;doc.setFontSize(8);line('Critério: comparação textual literal, sem distinção entre maiúsculas/minúsculas e acentos. PDFs digitalizados sem camada de texto podem exigir OCR. Revise os resultados antes de utilizá-los.');
+    const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+    const W=210,H=297,L=16,R=16,C=W-L-R;let y=18;const bottom=H-18;
+    const colors={navy:[20,45,72],blue:[37,99,235],pale:[239,246,255],green:[22,101,52],greenBg:[240,253,244],amber:[161,98,7],amberBg:[255,251,235],text:[31,41,55],muted:[100,116,139],line:[226,232,240],white:[255,255,255]};
+    const set=(c)=>doc.setTextColor(...c);
+    function newPage(){doc.addPage();y=18;}
+    function ensure(h){if(y+h>bottom)newPage();}
+    function sectionTitle(title,subtitle,color){ensure(15);doc.setFillColor(...color);doc.roundedRect(L,y-5,C,10,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(11);set(colors.white);doc.text(title,L+4,y+1.5);y+=12;if(subtitle){doc.setFont('helvetica','normal');doc.setFontSize(8.5);set(colors.muted);doc.text(subtitle,L,y);y+=6;}}
+    function paragraph(text,opts={}){const size=opts.size||9;doc.setFont('helvetica',opts.bold?'bold':'normal');doc.setFontSize(size);set(opts.color||colors.text);const lines=doc.splitTextToSize(String(text),C-(opts.indent||0));const lh=opts.lineHeight||4.6;ensure(lines.length*lh+2);doc.text(lines,L+(opts.indent||0),y);y+=lines.length*lh+2;}
+    function entry(name,detail,kind){
+      doc.setFont('helvetica','bold');doc.setFontSize(9.5);const nameLines=doc.splitTextToSize(name,C-10);
+      doc.setFont('helvetica','normal');doc.setFontSize(8.2);const detailLines=detail?doc.splitTextToSize(detail,C-14):[];
+      const h=Math.max(10,nameLines.length*4.4+detailLines.length*3.8+4);ensure(h+2);
+      const bg=kind==='missing'?colors.amberBg:colors.greenBg;doc.setFillColor(...bg);doc.roundedRect(L,y-4,C,h,1.5,1.5,'F');
+      doc.setFillColor(...(kind==='missing'?colors.amber:colors.green));doc.circle(L+3,y+0.2,1.1,'F');
+      doc.setFont('helvetica','bold');doc.setFontSize(9.5);set(colors.text);doc.text(nameLines,L+7,y);y+=nameLines.length*4.4;
+      if(detailLines.length){doc.setFont('helvetica','normal');doc.setFontSize(8.2);set(colors.muted);doc.text(detailLines,L+7,y);y+=detailLines.length*3.8;}
+      y+=h-(nameLines.length*4.4+detailLines.length*3.8)+2;
+    }
+    // Cabeçalho visual e identificação do relatório.
+    doc.setFillColor(...colors.navy);doc.roundedRect(L,12,C,34,3,3,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(16);set(colors.white);doc.text('Relatório de conferência de nomes',L+6,23);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text('Resultado da comparação de nomes e referências documentais',L+6,30);
+    doc.setFontSize(8);doc.text(`Gerado em ${analysis.processedAt.toLocaleString('pt-BR')}`,L+6,38);y=54;
+    paragraph(`Arquivo analisado: ${analysis.fileName}`,{bold:true,size:9});
+    // Cartões de resumo.
+    const metrics=[['PESQUISADOS',analysis.names.length,colors.navy],['ENCONTRADOS',analysis.found.length,colors.green],['NÃO ENCONTRADOS',analysis.missing.length,colors.amber],['OCORRÊNCIAS',analysis.totalOccurrences,colors.blue]];
+    const gap=3,boxW=(C-gap*3)/4;metrics.forEach((m,i)=>{const x=L+i*(boxW+gap);doc.setFillColor(248,250,252);doc.setDrawColor(...colors.line);doc.roundedRect(x,y,boxW,19,2,2,'FD');doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(...m[2]);doc.text(br(m[1]),x+4,y+9);doc.setFont('helvetica','normal');doc.setFontSize(6.5);set(colors.muted);doc.text(m[0],x+4,y+15);});y+=27;
+    sectionTitle('1. NOMES ENCONTRADOS',`${analysis.found.length} nome(s) localizado(s)`,colors.green);
+    if(!analysis.found.length)paragraph('Nenhum nome foi localizado.');
+    analysis.found.forEach(x=>entry(x.name,`${x.occurrences} ocorrência(s)  •  ${x.references.join('  |  ')}`,'found'));
+    y+=5;sectionTitle('2. NOMES NÃO ENCONTRADOS',`${analysis.missing.length} nome(s) não localizado(s) no arquivo`,colors.amber);
+    if(!analysis.missing.length)paragraph('Todos os nomes pesquisados foram localizados.');
+    analysis.missing.forEach(x=>entry(x.name,'Não localizado no conteúdo textual analisado.','missing'));
+    y+=4;ensure(18);doc.setDrawColor(...colors.line);doc.line(L,y,W-R,y);y+=5;
+    paragraph('Critério: comparação textual após normalização de acentos, maiúsculas/minúsculas e pontuação. Não há correspondência aproximada. PDFs digitalizados sem camada de texto podem exigir OCR. Revise os resultados antes de utilizá-los em procedimentos administrativos.',{size:7.5,color:colors.muted,lineHeight:3.8});
+    // Rodapé numerado em todas as páginas.
+    const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);doc.setDrawColor(...colors.line);doc.line(L,H-11,W-R,H-11);doc.setFont('helvetica','normal');doc.setFontSize(7.5);set(colors.muted);doc.text('CLT & GRT • Ferramenta de conferência de nomes',L,H-6);doc.text(`Página ${i} de ${pages}`,W-R,H-6,{align:'right'});}
     doc.save(`analise_nomes_${new Date().toISOString().slice(0,10)}.pdf`);
   }
   $('names').addEventListener('input',()=>{$('nameCount').textContent=`${getNames().length} nome(s) identificados`;});
   $('sourceFile').addEventListener('change',()=>{$('fileInfo').textContent=$('sourceFile').files[0]?`${$('sourceFile').files[0].name} — ${( $('sourceFile').files[0].size/1024/1024).toFixed(2)} MB`:'Nenhum arquivo selecionado.';});
   $('runSearch').addEventListener('click',run);$('exportPdf').addEventListener('click',exportPdf);$('exportExcel').addEventListener('click',exportExcel);
+  $('results').addEventListener('click',event=>{const button=event.target.closest('[data-copy-name]');if(button)copyName(button);});
   $('clearNames').addEventListener('click',()=>{$('names').value='';$('nameCount').textContent='0 nomes identificados';});
   $('resetAll').addEventListener('click',()=>{ $('names').value='';$('sourceFile').value='';$('fileInfo').textContent='Nenhum arquivo selecionado.';$('nameCount').textContent='0 nomes identificados';$('results').hidden=true;$('progress').hidden=true;analysis=null;setStatus('');});
   document.querySelectorAll('.result-tab').forEach(btn=>btn.addEventListener('click',()=>activateTab(btn)));
