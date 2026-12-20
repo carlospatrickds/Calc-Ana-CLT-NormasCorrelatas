@@ -26,3 +26,32 @@ a.btn.primary:focus-visible,
   outline: 3px solid rgba(37, 99, 235, .28);
   outline-offset: 2px;
 }
+
+
+/* Destaque discreto para o acesso à pesquisa na CLT */
+.nav a.nav-clt-highlight {
+  position: relative;
+  color: #14532d;
+  background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+  border-color: #bbdec9;
+  box-shadow: inset 0 0 0 1px rgba(34, 197, 94, .06);
+}
+.nav a.nav-clt-highlight::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 7px 1px 0;
+  border-radius: 50%;
+  background: #16a34a;
+}
+.nav a.nav-clt-highlight:hover,
+.nav a.nav-clt-highlight:focus-visible {
+  color: #14532d;
+  background: linear-gradient(135deg, #dcfce7 0%, #dbeafe 100%);
+  border-color: #86c7a1;
+}
+.nav a.nav-clt-highlight:focus-visible {
+  outline: 3px solid rgba(22, 163, 74, .18);
+  outline-offset: 2px;
+}
