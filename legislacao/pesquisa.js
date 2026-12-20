@@ -14,6 +14,7 @@ const topics=[
 const q=document.getElementById('q'),out=document.getElementById('results'),articleOut=document.getElementById('articleResults');
 const modal=document.getElementById('cltModal'),frame=document.getElementById('articlePdfFrame');
 const closeBtn=document.getElementById('closeCltModal'),subtitle=document.getElementById('cltModalSubtitle');
+const backToArticles=document.getElementById('backToArticles');
 const articleList=document.getElementById('articleList'),articleFilter=document.getElementById('articleFilter');
 const pdfPrompt=document.getElementById('pdfPrompt');
 let sectionIndex=[];
@@ -21,6 +22,8 @@ const normalize=s=>String(s??'').replace(/[×✕]/g,'x').normalize('NFD').replac
 const indexUrl=new URL('./clt_indice_secoes.json',window.location.href);
 fetch(indexUrl).then(r=>{if(!r.ok)throw new Error(`Falha ao carregar ${indexUrl.pathname}: HTTP ${r.status}`);return r.json();}).then(data=>{sectionIndex=Array.isArray(data.secoes)?data.secoes:[];render();}).catch(err=>{console.error('Índice temático da CLT:',err);const warning=document.createElement('p');warning.className='search-empty';warning.textContent='Não foi possível carregar o índice de artigos. Verifique se clt_indice_secoes.json está publicado na pasta legislacao.';articleOut.replaceChildren(warning);});
 function openPdfArticle(article,title,pagePdf){
+  modal.classList.add('pdf-focus');
+  if(backToArticles) backToArticles.hidden=false;
   pdfPrompt.textContent=`Localizando ${title||`art. ${article}`} no texto do PDF…`;
   const fallback = Number.isInteger(Number(pagePdf)) ? `&paginaPdf=${encodeURIComponent(pagePdf)}` : '';
   frame.src=`leitor.html?embed=1&art=${encodeURIComponent(article)}${fallback}`;
@@ -50,6 +53,8 @@ function renderArticles(section,filter=''){
 }
 let currentTopic=null;
 function openCltModal(topic){
+  modal.classList.remove('pdf-focus');
+  if(backToArticles) backToArticles.hidden=true;
   currentTopic=topic;
   const section=sectionIndex.find(s=>normalize(s.titulo)===normalize(topic[0]) || normalize(s.id)===normalize(topic[0]));
   document.getElementById('cltModalTitle').textContent=topic[0];
@@ -60,8 +65,9 @@ function openCltModal(topic){
   frame.src='about:blank';
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');closeBtn.focus();
 }
-function closeCltModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');frame.src='about:blank';}
+function closeCltModal(){modal.classList.remove('open','pdf-focus');if(backToArticles)backToArticles.hidden=true;modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');frame.src='about:blank';}
 closeBtn.addEventListener('click',closeCltModal);
+backToArticles?.addEventListener('click',()=>{modal.classList.remove('pdf-focus');backToArticles.hidden=true;frame.src='about:blank';pdfPrompt.textContent='Selecione um artigo na lista para abrir sua localização no PDF.';});
 modal.addEventListener('click',e=>{if(e.target===modal)closeCltModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeCltModal();});
 articleFilter.addEventListener('input',()=>{const section=sectionIndex.find(s=>normalize(s.titulo)===normalize(currentTopic?.[0]));renderArticles(section,articleFilter.value);});
